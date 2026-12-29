@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { caseStudyMetadata, pageMetadata } from "./seo";
 import { site } from "./site";
@@ -48,4 +49,10 @@ describe("pageMetadata", () => {
   it("has nothing to say about an unknown project", () => {
     expect(caseStudyMetadata("he", "nope")).toEqual({});
   });
+});
+
+// The size that pageMetadata declares, read from the PNG header.
+it.each(["en", "he"])("og/%s.png is 1200x630", (locale) => {
+  const png = readFileSync(`public/og/${locale}.png`);
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
