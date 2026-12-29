@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import { altFor } from "@/lib/i18n/content";
+import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
 import { projectCopy } from "@/lib/i18n/project-copy";
@@ -47,6 +47,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <bdi>{title}</bdi>
       </p>
       <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>
+      {project.demoData && <p className="mt-0.5 px-0.5 text-xs text-muted">{DICT[locale].caseStudy.demoData}</p>}
     </Link>
   );
 }
