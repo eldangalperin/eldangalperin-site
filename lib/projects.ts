@@ -221,7 +221,7 @@ export const projects: Project[] = [
       "An isolation check before install, confirming the agent can't reach files outside its scope.",
     ],
     impact: [
-      "In active development. The secretary and content-writing tasks are switched on. Sales and paid ads are built but not switched on yet.",
+      "In active development. Some of the secretary and content tasks are switched on, such as call prep, follow-ups and post writing. Sales and paid ads are built but not switched on yet.",
     ],
     // Captured 2026-12-29 from Dani's local dev server with invented data. The
     // on/off states on the tasks screen match the real ones.

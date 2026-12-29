@@ -16,6 +16,8 @@ describe("published copy", () => {
     "whatsapp-assistant",
     "אפליקציית בריאות",
     "running the business",
+    "הלשכה וכתיבת התוכן מופעלות", // only some of Dani's tasks are on
+    "The secretary and content-writing tasks are switched on",
   ])("no longer says %s", (claim) => {
     expect(all).not.toContain(claim);
   });
