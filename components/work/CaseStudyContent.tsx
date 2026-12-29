@@ -38,9 +38,11 @@ export function CaseStudyContent({
     <p className="mt-2 text-center text-xs text-muted">{t.demoData}</p>
   ) : null;
 
+  // Two phones fill the row as a pair; more go three across.
+  const galleryCols = !isPhone ? "grid-cols-1" : galleryShots.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
   const gallery =
     galleryShots.length > 0 ? (
-      <div className={`mt-6 grid gap-3 ${isPhone ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1"}`}>
+      <div className={`mt-6 grid gap-3 ${galleryCols}`}>
         {galleryShots.map((s) => (
           <div key={s.src} className="frame overflow-hidden p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
