@@ -31,7 +31,7 @@ export type Project = {
   showRole?: true;
   /** Where the home page lists it: "client" and "own" as cards, "more" as a row. */
   group: "client" | "own" | "more";
-  /** The screenshots show invented data; the case study says so. */
+  /** The screenshots show invented data; the card and the case study say so. */
   demoData?: true;
   /** Lines of a terminal motif, the hero of a project with no screenshots. */
   terminal?: string[];
