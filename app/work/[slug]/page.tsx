@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
-import { getProject, projects, publishedProjects } from "@/lib/projects";
+import { getProject, publishedProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { HE_PROJECT, LOCALE_COOKIE, type Locale } from "@/lib/i18n/content";
 import { CaseStudyContent } from "@/components/work/CaseStudyContent";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return publishedProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

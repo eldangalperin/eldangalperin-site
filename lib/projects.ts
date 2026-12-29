@@ -2,8 +2,9 @@
  * Typed content model for portfolio work.
  * Add a project = add an entry here + drop images into /public/work/<slug>/.
  *
- * `published: false` keeps an entry out of public listings (used as a
- * permission/asset gate) while still letting you build & preview it.
+ * `published: false` hides an entry from every page, its direct URL included.
+ * It does NOT keep it secret: this file ships in the client bundle and the repo
+ * is public, so work that still needs a client's permission stays out of here.
  */
 
 export type Screenshot = {
@@ -26,8 +27,6 @@ export type Project = {
   tagline: string;
   year: string;
   role: string;
-  /** Up to ~2 short proof points shown on the card — value + label. */
-  highlights?: { value: string; label: string }[];
   /**
    * "ui" projects render screenshots in device frames; "service" projects
    * (bots, backends, agents — no UI) render a terminal motif instead.
@@ -70,10 +69,6 @@ export const projects: Project[] = [
       "A live, AI-driven wellness app — owned end to end, from the member experience to Tovi, the in-app AI coach, to the platform behind it.",
     year: "2025–26",
     role: "Founding / lead full-stack engineer",
-    highlights: [
-      { value: "iOS + Android", label: "live in production" },
-      { value: "24/7", label: "in-app AI coach" },
-    ],
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/stayyoung/id6759099350" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=stayyoung.app.lovable" },
@@ -102,10 +97,8 @@ export const projects: Project[] = [
       "Modelled the data in PostgreSQL with row-level security and SECURITY DEFINER RPCs; auth, OTP, and notification flows run through Supabase Edge Functions.",
     ],
     impact: [
-      // Metrics from live PostHog data (window opened 2026-06-11). Phrased conservatively
-      // so they stay true as counts grow — revisit if you want sharper, dated figures.
       "Live on the App Store and Google Play, with real members using it daily in Hebrew.",
-      "Tovi fields hundreds of member questions a week — 24/7, with hard cost and rate guardrails.",
+      "Tovi answers around the clock, with hard cost and rate limits.",
       "An RTL-first design system keeps the mobile experience fast and consistent.",
     ],
     // Media re-captured 2026-07-16 at true 3x from the real app (localhost:8080,
@@ -148,10 +141,6 @@ export const projects: Project[] = [
       "The internal platform that runs the business — sales funnels, subscription billing, AI agents, finance, and bookings, in one Next.js app.",
     year: "2025–26",
     role: "Solo build",
-    highlights: [
-      { value: "5,000+", label: "customers" },
-      { value: "11", label: "sales funnels" },
-    ],
     stack: [
       "Next.js 16",
       "React 19",
@@ -172,7 +161,7 @@ export const projects: Project[] = [
       "Per-agent AI assistants (own knowledge base, sandbox, analytics), a finance dashboard (cashflow, P&L, VAT, forecasts), embedded meeting booking, and Meta Ads integration.",
     ],
     impact: [
-      "Powers a live subscription business — 5,000+ customers and subscriptions across 11 sales funnels.",
+      "Runs a live subscription business, from the sales page to the monthly charge.",
       "Keeps the money-critical path running unattended — recurring billing, dunning, retries, and reconciliation.",
       "Funnels, ads, finance, and bookings live in one place, built around how the business actually operates.",
     ],
@@ -188,51 +177,15 @@ export const projects: Project[] = [
     screenshots: [
       { src: "/work/stayyoung-platform/ai-funnel-editor.png", alt: "StayYoung platform — the AI funnel editor: describe a change in chat and see it applied live on the sales page", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/automation-builder.png", alt: "StayYoung platform — the automation builder: a visual trigger → webhook → exit workflow on a flow canvas", frame: "browser", ready: true },
-      { src: "/work/stayyoung-platform/fleet.png", alt: "StayYoung platform — the AI ops fleet: an org-chart of autonomous agents (COO, dev, success, service) running the business", frame: "browser", ready: true },
+      { src: "/work/stayyoung-platform/fleet.png", alt: "StayYoung platform — the agents screen: a chart of the agents and their roles", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/launcher.png", alt: "StayYoung platform — the app suite: funnels, AI, finance, and bookings in one place", frame: "browser", ready: true },
     ],
     preview: {
       mp4: "/work/stayyoung-platform/platform-tour-v2.mp4",
       webm: "/work/stayyoung-platform/platform-tour-v2.webm",
       poster: "/work/stayyoung-platform/platform-tour-v2-poster.png",
-      alt: "A tour of the StayYoung platform — the AI funnel editor, the automation builder, the AI ops fleet, and the app suite",
+      alt: "A tour of the StayYoung platform — the AI funnel editor, the automation builder, the agents screen, and the app suite",
     },
-  },
-  {
-    slug: "whatsapp-assistant",
-    title: "WhatsApp Personal Assistant",
-    kicker: "LLM agent over WhatsApp",
-    tagline:
-      "A self-hosted assistant that lives in WhatsApp — voice notes in, real actions out.",
-    year: "2025",
-    role: "Solo build",
-    kind: "service",
-    highlights: [
-      { value: "Voice → action", label: "WhatsApp-native" },
-      { value: "MCP", label: "real tool-use" },
-    ],
-    terminal: [
-      "$ node whatsapp-assistant",
-      "✓ whatsapp session connected",
-      "✓ mcp tools loaded · skills ready",
-      "→ voice note → transcribed → answered",
-      "→ cron: evening digest scheduled",
-      "# reminders · google · clickup · memory",
-    ],
-    stack: ["Node.js", "whatsapp-web.js", "OpenAI", "MCP", "Google APIs", "node-cron", "embeddings"],
-    published: true,
-    problem:
-      "I wanted an assistant I'd actually use daily — no new app to open, just the chat I'm already in. WhatsApp is where the messages already are.",
-    build: [
-      "Bridged WhatsApp to an LLM with whatsapp-web.js — voice-note transcription, spoken replies, and per-contact memory via embeddings.",
-      "Added reminders, cron jobs, an evening digest, and a daily briefing, all delivered over WhatsApp.",
-      "Integrated Google APIs and MCP tool servers so the assistant takes real actions, not just chats.",
-    ],
-    impact: [
-      "A daily-driver assistant reachable from any chat — with voice and memory.",
-      "Demonstrates LLM tool-use / MCP plumbing on a real messaging channel.",
-    ],
-    screenshots: [],
   },
   {
     slug: "spaceship-simulator-jarvis",
@@ -243,10 +196,6 @@ export const projects: Project[] = [
     year: "2026",
     role: "Solo build",
     kind: "service",
-    highlights: [
-      { value: "Multi-agent", label: "orchestrated" },
-      { value: "TDD", label: "contract-tested" },
-    ],
     terminal: [
       "$ uv run bot-bench",
       "✓ merlin orchestrator online",
@@ -274,6 +223,7 @@ export const projects: Project[] = [
 
 export const publishedProjects = projects.filter((p) => p.published);
 
-export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+/** Published projects only, so a hidden entry 404s on its direct URL too. */
+export function getProject(slug: string, list: Project[] = projects): Project | undefined {
+  return list.find((p) => p.published && p.slug === slug);
 }
