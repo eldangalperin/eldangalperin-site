@@ -231,6 +231,41 @@ export const projects: Project[] = [
     cardShots: [{ src: "/work/dani/home.png", alt: "Dani's home screen: what's waiting today" }],
   },
   {
+    slug: "bookkeeping-agent",
+    title: "Bookkeeping Agent",
+    kicker: "From a receipt to an accountant-ready package",
+    tagline:
+      "Snap a receipt or get it by email, and at month's end there's a tidy package for the accountant.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    demoData: true,
+    stack: ["TypeScript", "React", "Supabase", "PostgreSQL", "Edge Functions", "Claude API", "Telegram", "Gmail API"],
+    published: true,
+    problem:
+      "Receipts arrive on paper, by email and from websites. At month's end someone has to find, sort and send them all.",
+    build: [
+      "Intake from a Telegram photo, a Gmail scan or a manual upload.",
+      "Claude reads the vendor, amount, VAT and category. Anything that needs checking waits for approval.",
+      "A Hebrew dashboard: VAT status, income against expenses, and what's missing to close the month.",
+      "A monthly package with the documents and an Excel file.",
+    ],
+    impact: ["Running for my own business since July 2026. It doesn't issue invoices."],
+    // Captured 2026-12-29 from the dashboard running locally against a mock
+    // server: every name and amount is invented.
+    screenshots: [
+      { src: "/work/bookkeeping-agent/overview.png", alt: "Monthly overview: VAT status, income against expenses, and what's missing", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/documents.png", alt: "The document list, with vendor, amount and category", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/packages.png", alt: "The monthly packages for the accountant", frame: "browser", ready: true },
+    ],
+    // The same overview in a narrow window, so the sums are legible on the card.
+    cardImage: {
+      src: "/work/bookkeeping-agent/card.png",
+      alt: "Monthly overview of income, expenses and VAT",
+    },
+  },
+  {
     slug: "spaceship-simulator-jarvis",
     title: "Spaceship Simulator — Jarvis",
     kicker: "Multi-agent simulation",

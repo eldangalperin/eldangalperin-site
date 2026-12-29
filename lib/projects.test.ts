@@ -32,7 +32,7 @@ describe("home page groups", () => {
 
   it("sorts every project into a group", () => {
     expect(slugs("client")).toEqual(["stayyoung", "stayyoung-platform"]);
-    expect(slugs("own")).toEqual(["dani"]);
+    expect(slugs("own")).toEqual(["dani", "bookkeeping-agent"]);
     expect(slugs("more")).toEqual(["spaceship-simulator-jarvis"]);
   });
 

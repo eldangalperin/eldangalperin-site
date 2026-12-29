@@ -50,6 +50,13 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
     tagline:
       "סוכן שמרכז את ההחלטות, הלידים והתוכן של העסק שלי, ומבקש אישור לפני שהוא כותב או מפרסם.",
   },
+  "bookkeeping-agent": {
+    title: "סוכן הנהלת חשבונות",
+    kicker: "מקבלה בטלגרם לחבילה לרואה החשבון",
+    role: "בנייה עצמאית",
+    tagline:
+      "מצלמים קבלה או מקבלים אותה במייל, ובסוף החודש יש חבילה מסודרת לרואה החשבון.",
+  },
   "spaceship-simulator-jarvis": {
     title: "סימולטור חללית",
     kicker: "סימולציה מרובת‑סוכנים",
@@ -77,6 +84,10 @@ export const HE_ALT: Record<string, string> = {
   "/work/dani/home.png": "מסך הבית של דני: מה מחכה היום",
   "/work/dani/decision.png": "מסך אישור: הפוסט המלא, לפני שמאשרים לפרסם",
   "/work/dani/tasks.png": "המשימות המתוזמנות של דני, עם הפעלה וכיבוי לכל אחת",
+  "/work/bookkeeping-agent/overview.png": "סקירה חודשית: מצב המע\"מ, הכנסות מול הוצאות ומה חסר לסגירת החודש",
+  "/work/bookkeeping-agent/documents.png": "רשימת המסמכים, עם ספק, סכום וקטגוריה",
+  "/work/bookkeeping-agent/packages.png": "החבילות החודשיות לרואה החשבון",
+  "/work/bookkeeping-agent/card.png": "סקירה חודשית של הכנסות, הוצאות ומע\"מ",
 };
 
 /** The image description in the page's language; English when Hebrew is missing. */
@@ -327,6 +338,17 @@ export const HE_CASE: Record<
     impact: [
       "בפיתוח פעיל. הלשכה וכתיבת התוכן מופעלות. המכירות והפרסום הממומן בנויים, אבל עוד לא הופעלו.",
     ],
+  },
+  "bookkeeping-agent": {
+    problem:
+      "קבלות מגיעות בנייר, במייל ומאתרים. בסוף החודש צריך למצוא את כולן, לסווג ולשלוח.",
+    build: [
+      "קליטה מצילום בטלגרם, מסריקת Gmail או מהעלאה ידנית.",
+      "קריאת המסמך עם Claude: ספק, סכום, מע\"מ וקטגוריה. מה שדורש בדיקה מחכה לאישור.",
+      "דשבורד בעברית: מצב המע\"מ, הכנסות מול הוצאות, ומה חסר לסגירת החודש.",
+      "חבילה חודשית עם המסמכים וקובץ אקסל.",
+    ],
+    impact: ["פעיל אצלי מאז יולי 2026. לא מפיק חשבוניות."],
   },
   "spaceship-simulator-jarvis": {
     problem:
