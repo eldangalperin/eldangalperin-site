@@ -4,7 +4,7 @@ import nextConfig from "@/next.config";
 import { site } from "@/lib/site";
 import { langChoiceCookie } from "./paths";
 
-type Request = { "accept-language"?: string; cookies?: Record<string, string> };
+type Request = { "accept-language"?: string; "sec-fetch-site"?: string; cookies?: Record<string, string> };
 
 /** Where a request lands, or null when it is served as is. */
 async function landing(path: string, { cookies, ...headers }: Request) {
@@ -29,6 +29,12 @@ describe("home page language redirect", () => {
     ["Hebrew on the old site", { cookies: { locale: "he" } }, HE],
     ["Hebrew on the old site, then English", { cookies: { locale: "he", lang_choice: "en" } }, null],
     ["old site's default en says nothing", { "accept-language": HE_BROWSER, cookies: { locale: "en" } }, HE],
+    ["typed the address", { "accept-language": HE_BROWSER, "sec-fetch-site": "none" }, HE],
+    ["came from another site", { "accept-language": HE_BROWSER, "sec-fetch-site": "cross-site" }, HE],
+    // A link inside the site keeps the language of the page it is on.
+    ["inside the site, Hebrew browser", { "accept-language": HE_BROWSER, "sec-fetch-site": "same-origin" }, null],
+    ["inside the site, chose Hebrew", { "sec-fetch-site": "same-origin", cookies: { lang_choice: "he" } }, null],
+    ["inside the site, Hebrew on the old site", { "sec-fetch-site": "same-origin", cookies: { locale: "he" } }, null],
   ] as [string, Request, typeof HE | null][])("%s", async (_, headers, want) => {
     expect(await landing("/", headers)).toEqual(want);
   });
