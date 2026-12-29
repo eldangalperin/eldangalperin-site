@@ -198,6 +198,39 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "dani",
+    title: "Dani",
+    kicker: "AI chief of staff",
+    tagline:
+      "An agent that gathers my business's decisions, leads and content in one place, and asks before it writes or publishes.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    demoData: true,
+    stack: ["Python", "Claude Code", "SQLite", "Telegram", "PWA"],
+    published: true,
+    problem:
+      "Running a business alone scatters decisions across WhatsApp, notes and memory. I wanted one place that tells me what's waiting today and does nothing behind my back.",
+    build: [
+      "Hebrew chat in Telegram and in a mobile app, over the same data.",
+      "Scheduled tasks that can each be switched on or off.",
+      "An approval screen that shows exactly what will be published before I approve.",
+      "An isolation check before install, confirming the agent can't reach files outside its scope.",
+    ],
+    impact: [
+      "In active development. The secretary and content-writing tasks are switched on. Sales and paid ads are built but not switched on yet.",
+    ],
+    // Captured 2026-12-29 from Dani's local dev server with invented data. The
+    // on/off states on the tasks screen match the real ones.
+    screenshots: [
+      { src: "/work/dani/home.png", alt: "Dani's home screen: what's waiting today", frame: "phone", ready: true },
+      { src: "/work/dani/decision.png", alt: "Approval screen: the full post, before it's approved", frame: "phone", ready: true },
+      { src: "/work/dani/tasks.png", alt: "Dani's scheduled tasks, each with its own switch", frame: "phone", ready: true },
+    ],
+    cardShots: [{ src: "/work/dani/home.png", alt: "Dani's home screen: what's waiting today" }],
+  },
+  {
     slug: "spaceship-simulator-jarvis",
     title: "Spaceship Simulator — Jarvis",
     kicker: "Multi-agent simulation",
