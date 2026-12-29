@@ -8,16 +8,16 @@ import { PreviewVideo } from "@/components/PreviewVideo";
 import { PhoneCarousel } from "@/components/home/PhoneCarousel";
 
 /** Minimal project card: a bordered media frame + a title that tints to the
- *  accent on hover. If the project has a `preview` clip it plays as a muted,
- *  looping video (reference-style "the product is alive"); otherwise the first
- *  ready screenshot shows. Motion is fully disabled under reduced-motion —
- *  the video renders paused on its poster and never autoplays. */
+ *  accent on hover. Media, first match wins: `cardShots` (a phone), `cardImage`
+ *  (a legible crop), the `preview` clip as a muted loop, the first ready shot.
+ *  Motion is fully disabled under reduced-motion: the video renders paused on
+ *  its poster and never autoplays. */
 export function ProjectCard({ project }: { project: Project }) {
   const { locale } = useLocale();
   const he = HE_PROJECT[project.slug];
   const kicker = locale === "he" && he ? he.kicker : project.kicker;
-  const shot = project.screenshots.find((s) => s.ready);
-  const preview = project.preview;
+  const preview = project.cardImage ? undefined : project.preview;
+  const shot = project.cardImage ?? project.screenshots.find((s) => s.ready);
   const cardShots = project.cardShots?.map((s) => ({ ...s, alt: altFor(locale, s.src, s.alt) }));
 
   const mediaClass =

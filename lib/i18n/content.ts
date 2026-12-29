@@ -52,6 +52,7 @@ export const HE_ALT: Record<string, string> = {
   "/work/stayyoung/tovi-v2.png": "טובי, מאמן ה-AI, עונה בעברית",
   "/work/stayyoung/tovi-loop-poster.png": "טובי, מאמן ה-AI, חושב ועונה בעברית על שאלת רווחה",
   "/work/stayyoung-platform/ai-funnel-editor.png": "עורך המשפכים: מתארים שינוי בצ'אט ורואים אותו בדף המכירה",
+  "/work/stayyoung-platform/card-automation.png": "בונה האוטומציות: ביטול מנוי מפעיל webhook",
   "/work/stayyoung-platform/automation-builder.png": "בונה האוטומציות: תרשים של טריגר ופעולה",
   "/work/stayyoung-platform/fleet.png": "מסך הסוכנים: תרשים של הסוכנים והתפקידים",
   "/work/stayyoung-platform/launcher.png": "מסך האפליקציות של הפלטפורמה: משפכים, AI, פיננסים והזמנות",

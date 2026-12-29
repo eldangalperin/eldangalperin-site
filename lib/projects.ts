@@ -58,6 +58,11 @@ export type Project = {
    * `preview` still drives the larger case-study hero.
    */
   cardShots?: { src: string; alt: string }[];
+  /**
+   * A close crop for the home card, for a desktop screen whose text is too
+   * small to read at card size. Used instead of `preview` on the card only.
+   */
+  cardImage?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -180,6 +185,12 @@ export const projects: Project[] = [
       { src: "/work/stayyoung-platform/fleet.png", alt: "StayYoung platform — the agents screen: a chart of the agents and their roles", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/launcher.png", alt: "StayYoung platform — the app suite: funnels, AI, finance, and bookings in one place", frame: "browser", ready: true },
     ],
+    // automation-builder.png cropped to its two nodes (960x540 at 347,212), so
+    // both stay whole in the phone card (16:9) and the desktop card (~1.43:1).
+    cardImage: {
+      src: "/work/stayyoung-platform/card-automation.png",
+      alt: "The automation builder: a cancelled subscription triggers a webhook",
+    },
     preview: {
       mp4: "/work/stayyoung-platform/platform-tour-v2.mp4",
       webm: "/work/stayyoung-platform/platform-tour-v2.webm",

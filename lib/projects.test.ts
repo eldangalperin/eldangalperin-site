@@ -42,6 +42,7 @@ describe("images", () => {
   const images = publishedProjects.flatMap((p) => [
     ...p.screenshots.filter((s) => s.ready).map((s) => s.src),
     ...(p.cardShots ?? []).map((s) => s.src),
+    ...(p.cardImage ? [p.cardImage.src] : []),
     ...(p.preview ? [p.preview.poster] : []),
   ]);
 
