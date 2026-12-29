@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { publishedProjects } from "@/lib/projects";
-import { DICT, HE_PROJECT } from "@/lib/i18n/content";
+import { DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localePath } from "@/lib/i18n/paths";
+import { projectCopy } from "@/lib/i18n/project-copy";
 import { site } from "@/lib/site";
 import { ProjectCard } from "@/components/home/ProjectCard";
 import { EmailReveal } from "@/components/home/EmailReveal";
@@ -31,9 +33,9 @@ export function HomeContent() {
         <h1 className="font-normal">{t.greeting}</h1>
         <p>
           {t.intro2pre}
-          <Link href="/work/stayyoung" dir="ltr" className="link-sweep">{t.intro2sy}</Link>
+          <Link href={localePath(locale, "/work/stayyoung")} dir="ltr" className="link-sweep">{t.intro2sy}</Link>
           {t.intro2mid}
-          <Link href="/work/stayyoung-platform" className="link-sweep">{t.intro2platform}</Link>
+          <Link href={localePath(locale, "/work/stayyoung-platform")} className="link-sweep">{t.intro2platform}</Link>
           {t.intro2post}
         </p>
         <p>
@@ -73,16 +75,15 @@ export function HomeContent() {
           <h2 className="text-[15px] font-normal text-muted">{t.moreLabel}</h2>
           <div className="spotlight mt-4">
             {services.map((p) => {
-              const he = HE_PROJECT[p.slug];
-              const desc = locale === "he" && he ? he.kicker : p.kicker;
+              const { title, kicker } = projectCopy(p, locale);
               return (
                 <Link
                   key={p.slug}
-                  href={`/work/${p.slug}`}
+                  href={localePath(locale, `/work/${p.slug}`)}
                   className="spot-row flex items-baseline justify-between gap-4 rounded border-b border-border px-2 py-3 last:border-b-0 -mx-2"
                 >
-                  <span className="text-sm">{p.title}</span>
-                  <span className="max-w-[52%] text-end text-[13px] text-muted text-balance">{desc}</span>
+                  <span className="text-sm">{title}</span>
+                  <span className="max-w-[52%] text-end text-[13px] text-muted text-balance">{kicker}</span>
                 </Link>
               );
             })}

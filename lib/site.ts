@@ -12,7 +12,7 @@ export const site = {
   tagline: "I design, build, and ship products end to end.",
   // One-liner used for <meta description> and social cards.
   description:
-    "Eldan Galperin — full-stack product engineer. I design, build, and ship web apps, AI products, and automations end to end — from the first commit to production.",
+    "Eldan Galperin builds products and AI tools, from the first idea to people using them.",
   locationLine: "Israel · working worldwide · remote-first",
   // Split for the email obfuscation reveal (never rendered as one string).
   email: { user: "eldangalperin", domain: "gmail.com" },

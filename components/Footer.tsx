@@ -1,15 +1,15 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { SITE_COPY } from "@/lib/i18n/content";
 import { monthLabel } from "@/lib/i18n/format";
-import { site } from "@/lib/site";
 
 const BUILD_MONTH = process.env.BUILD_MONTH!;
 
 export function Footer() {
   const { locale } = useLocale();
   const updated = `${locale === "he" ? "עודכן לאחרונה" : "Last updated"} · ${monthLabel(BUILD_MONTH, locale)}`;
-  const name = locale === "he" ? "אלדן גלפרין" : site.name;
+  const name = SITE_COPY[locale].name;
 
   return (
     <footer className="mx-auto w-full max-w-[600px] px-4 pb-16">

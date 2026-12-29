@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import { altFor, DICT, HE_CASE, HE_PROJECT } from "@/lib/i18n/content";
+import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { localePath } from "@/lib/i18n/paths";
+import { projectCopy } from "@/lib/i18n/project-copy";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { TerminalMotif } from "@/components/work/TerminalMotif";
 import { StoreBadge, isStoreLink } from "@/components/work/StoreBadges";
@@ -13,19 +15,11 @@ export function CaseStudyContent({
   nextProject,
 }: {
   project: Project;
-  nextProject?: { slug: string; title: string };
+  nextProject: { slug: string; title: string };
 }) {
   const { locale } = useLocale();
   const t = DICT[locale].caseStudy;
-  const isHe = locale === "he";
-  const heProject = HE_PROJECT[project.slug];
-  const heCase = HE_CASE[project.slug];
-
-  const kicker = isHe && heProject ? heProject.kicker : project.kicker;
-  const tagline = isHe && heProject ? heProject.tagline : project.tagline;
-  const problem = isHe && heCase ? heCase.problem : project.problem;
-  const build = isHe && heCase ? heCase.build : project.build;
-  const impact = isHe && heCase ? heCase.impact : project.impact;
+  const { title, kicker, tagline, problem, build, impact } = projectCopy(project, locale);
 
   const shots = project.screenshots.filter((s) => s.ready);
   const isPhone = (shots[0]?.frame ?? "browser") === "phone";
@@ -55,7 +49,7 @@ export function CaseStudyContent({
   return (
     <article className="mx-auto w-full max-w-[600px] px-4 pb-24">
       <div className="flex items-center justify-between pt-8">
-        <Link href="/#work" className="text-sm text-text-mid hover:text-accent">
+        <Link href={localePath(locale, "/#work")} className="text-sm text-text-mid hover:text-accent">
           <Arrow>←</Arrow> {t.back}
         </Link>
       </div>
@@ -63,7 +57,7 @@ export function CaseStudyContent({
       <p className="mt-8 text-sm text-muted">
         {kicker} · <span dir="ltr">{project.year}</span>
       </p>
-      <h1 className="mt-1 text-lg text-foreground"><bdi>{project.title}</bdi></h1>
+      <h1 className="mt-1 text-lg text-foreground"><bdi>{title}</bdi></h1>
       <p className="mt-2 text-[15px] text-text-mid text-balance">{tagline}</p>
 
       {/* Hero — animated preview / lead screenshot / terminal motif. */}
@@ -82,7 +76,7 @@ export function CaseStudyContent({
         </div>
       ) : isService && project.terminal ? (
         <div className="mt-6">
-          <TerminalMotif lines={project.terminal} label={`${project.title}: ${DICT[locale].aria.systemOverview}`} />
+          <TerminalMotif lines={project.terminal} label={`${title}: ${DICT[locale].aria.systemOverview}`} />
         </div>
       ) : null}
 
@@ -132,16 +126,14 @@ export function CaseStudyContent({
         </div>
       </Section>
 
-      {nextProject && (
-        <div className="mt-16 flex justify-end border-t border-border pt-4">
-          <Link href={`/work/${nextProject.slug}`} className="group text-end">
-            <span className="block text-xs text-muted">{t.nextProject}</span>
-            <span className="text-[15px] text-foreground group-hover:text-accent">
-              <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
-            </span>
-          </Link>
-        </div>
-      )}
+      <div className="mt-16 flex justify-end border-t border-border pt-4">
+        <Link href={localePath(locale, `/work/${nextProject.slug}`)} className="group text-end">
+          <span className="block text-xs text-muted">{t.nextProject}</span>
+          <span className="text-[15px] text-foreground group-hover:text-accent">
+            <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
+          </span>
+        </Link>
+      </div>
     </article>
   );
 }

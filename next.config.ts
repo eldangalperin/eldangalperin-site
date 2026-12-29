@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Cross-fade navigations (home ↔ case study) via the View Transitions API.
     viewTransition: true,
+    // Two root layouts (English, Hebrew), so no single layout can host a 404.
+    globalNotFound: true,
   },
   async redirects() {
     return [

@@ -1,17 +1,19 @@
 import type { MetadataRoute } from "next";
 import { publishedProjects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { pageLanguages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes: MetadataRoute.Sitemap = [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
+  const pages = [
+    { path: "/", priority: 1 },
+    ...publishedProjects.map((p) => ({ path: `/work/${p.slug}`, priority: 0.8 })),
   ];
-  for (const p of publishedProjects) {
-    routes.push({
-      url: `${site.url}/work/${p.slug}`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    });
-  }
-  return routes;
+  return pages.flatMap(({ path, priority }) => {
+    const languages = pageLanguages(path);
+    return [languages.en, languages.he].map((url) => ({
+      url,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: { languages },
+    }));
+  });
 }

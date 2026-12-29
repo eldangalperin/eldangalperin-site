@@ -1,19 +1,24 @@
 "use client";
 
-import { DICT } from "@/lib/i18n/content";
+import { usePathname } from "next/navigation";
+import { DICT, OTHER } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { switchLocalePath } from "@/lib/i18n/paths";
 
-/** EN ⇄ עברית toggle. Label shows the OTHER language (from DICT.toggleLabel). */
+/** Link to this page in the other language. A plain <a>: the other language is
+ *  a different document (its own <html lang dir>). The label carries `lang`,
+ *  not the link, whose aria-label is in the page's own language. */
 export function LangToggle() {
-  const { locale, toggle } = useLocale();
+  const { locale } = useLocale();
+  const other = OTHER[locale];
   return (
-    <button
-      type="button"
-      onClick={toggle}
+    <a
+      href={switchLocalePath(usePathname(), other)}
+      hrefLang={other}
       aria-label={DICT[locale].aria.switchLang}
-      className="inline-flex h-7 items-center rounded-md px-2 font-mono text-xs text-muted transition-colors hover:text-foreground active:scale-95"
+      className="relative inline-flex h-7 min-w-11 items-center justify-center rounded-md px-2 font-mono text-xs text-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground active:scale-95"
     >
-      {DICT[locale].toggleLabel}
-    </button>
+      <span lang={other}>{DICT[locale].toggleLabel}</span>
+    </a>
   );
 }

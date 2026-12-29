@@ -1,6 +1,7 @@
+import { site } from "@/lib/site";
+
 /**
- * Bilingual content for the homepage + chrome (EN/HE), used by the language
- * toggle demo. Project copy is keyed by the real project slug; English project
+ * Bilingual content for the homepage + chrome (EN at /, HE at /he). Project copy is keyed by the real project slug; English project
  * copy is read from lib/projects.ts directly, so only Hebrew lives here.
  */
 
@@ -9,12 +10,19 @@ export type Locale = "en" | "he";
 export const DIR: Record<Locale, "ltr" | "rtl"> = { en: "ltr", he: "rtl" };
 export const OTHER: Record<Locale, Locale> = { en: "he", he: "en" };
 
-// Lives here (a non-"use client" module) so the server layout and the client
-// provider both import the real string — importing a const from a "use client"
-// module into a Server Component yields a client reference, not the value.
-export const LOCALE_COOKIE = "locale";
+/** Who the site is about: header, footer, <title> and share previews. */
+export const SITE_COPY: Record<Locale, { name: string; role: string; description: string }> = {
+  en: { name: site.name, role: site.role, description: site.description },
+  he: {
+    name: "אלדן גלפרין",
+    role: "מהנדס מוצר Full-Stack",
+    description: "אלדן גלפרין בונה מוצרים וכלי AI, מהרעיון ועד שאנשים משתמשים בהם.",
+  },
+};
 
 export type ProjectCopy = {
+  /** Only when the Hebrew name differs from the English one. */
+  title?: string;
   kicker: string;
   tagline: string;
   role: string;
@@ -84,7 +92,7 @@ export type Dict = {
     googlePlay: string;
     systemOverview: string;
   };
-  notFound: { code: string; title: string; body: string; back: string };
+  notFound: { title: string; body: string; back: string };
   caseStudy: {
     back: string;
     problem: string;
@@ -142,7 +150,6 @@ export const DICT: Record<Locale, Dict> = {
       systemOverview: "system overview",
     },
     notFound: {
-      code: "404",
       title: "Page not found",
       body: "That page doesn’t exist (or moved). Let’s get you back.",
       back: "Back home",
@@ -206,7 +213,6 @@ export const DICT: Record<Locale, Dict> = {
       systemOverview: "מבט על המערכת",
     },
     notFound: {
-      code: "404",
       title: "הדף לא נמצא",
       body: "הדף הזה לא קיים (או שעבר למקום אחר). בואו נחזיר אתכם הביתה.",
       back: "חזרה לדף הבית",
