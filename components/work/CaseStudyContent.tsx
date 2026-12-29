@@ -151,7 +151,6 @@ function Shot({ shot, loading }: { shot: Screenshot; loading?: "lazy" }) {
   return (
     <picture>
       {shot.phoneSrc && <source media="(max-width: 639px)" srcSet={shot.phoneSrc} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={shot.src} alt={altFor(locale, shot.src, shot.alt)} className="w-full rounded-md object-cover" loading={loading} />
     </picture>
   );
