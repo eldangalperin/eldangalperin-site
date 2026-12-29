@@ -1,3 +1,8 @@
+"use client";
+
+import { DICT } from "@/lib/i18n/content";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+
 /**
  * Official-style App Store / Google Play badges as self-contained SVG.
  * Rendered when a project link points at apps.apple.com / play.google.com.
@@ -9,9 +14,9 @@
 const WRAP =
   "inline-flex transition-opacity hover:opacity-80 focus-visible:opacity-80";
 
-export function AppStoreBadge({ href }: { href: string }) {
+export function AppStoreBadge({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={WRAP} aria-label="Download on the App Store">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={WRAP} aria-label={label}>
       <svg width="132" height="44" viewBox="0 0 120 40" role="img" aria-hidden="true">
         <rect x="0.5" y="0.5" width="119" height="39" rx="6.5" fill="#000" stroke="rgba(255,255,255,0.28)" />
         <path
@@ -25,9 +30,9 @@ export function AppStoreBadge({ href }: { href: string }) {
   );
 }
 
-export function GooglePlayBadge({ href }: { href: string }) {
+export function GooglePlayBadge({ href, label }: { href: string; label: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={WRAP} aria-label="Get it on Google Play">
+    <a href={href} target="_blank" rel="noopener noreferrer" className={WRAP} aria-label={label}>
       <svg width="148" height="44" viewBox="0 0 135 40" role="img" aria-hidden="true">
         <rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="#000" stroke="rgba(255,255,255,0.28)" />
         {/* Play triangle — 4 brand colours, split at the horizontal midline + apex-to-centre */}
@@ -46,8 +51,9 @@ export function GooglePlayBadge({ href }: { href: string }) {
 
 /** Renders the right badge for a store URL, or null if it's not a store link. */
 export function StoreBadge({ href }: { href: string }) {
-  if (/apps\.apple\.com/.test(href)) return <AppStoreBadge href={href} />;
-  if (/play\.google\.com/.test(href)) return <GooglePlayBadge href={href} />;
+  const t = DICT[useLocale().locale].aria;
+  if (/apps\.apple\.com/.test(href)) return <AppStoreBadge href={href} label={t.appStore} />;
+  if (/play\.google\.com/.test(href)) return <GooglePlayBadge href={href} label={t.googlePlay} />;
   return null;
 }
 

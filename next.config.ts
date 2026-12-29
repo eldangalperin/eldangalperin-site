@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The footer's "last updated" month, fixed at build time.
+  env: { BUILD_MONTH: new Date().toISOString().slice(0, 7) },
   experimental: {
     // Cross-fade navigations (home ↔ case study) via the View Transitions API.
     viewTransition: true,

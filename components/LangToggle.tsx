@@ -10,7 +10,7 @@ export function LangToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch language to ${DICT[locale].toggleLabel}`}
+      aria-label={DICT[locale].aria.switchLang}
       className="inline-flex h-7 items-center rounded-md px-2 font-mono text-xs text-muted transition-colors hover:text-foreground active:scale-95"
     >
       {DICT[locale].toggleLabel}

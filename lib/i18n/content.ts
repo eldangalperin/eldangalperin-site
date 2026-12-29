@@ -42,6 +42,27 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
   },
 };
 
+/** Hebrew image descriptions, by `src` (a video is keyed by its `poster`).
+ *  The English ones sit next to the image in lib/projects.ts. */
+export const HE_ALT: Record<string, string> = {
+  "/work/stayyoung/home-v2.png": "מסך הבית של StayYoung: התקדמות באתגר ומשימות היום",
+  "/work/stayyoung/library-v2.png": "ספריית הקורסים והתכנים של StayYoung",
+  "/work/stayyoung/challenges-v2.png": "אתגרי הכושר של StayYoung, עם התקדמות יומית",
+  "/work/stayyoung/recipes-v2.png": "ספריית המתכונים של StayYoung, עם סינון לפי תזונה וזמן",
+  "/work/stayyoung/tovi-v2.png": "טובי, מאמן ה-AI, עונה בעברית",
+  "/work/stayyoung/tovi-loop-poster.png": "טובי, מאמן ה-AI, חושב ועונה בעברית על שאלת רווחה",
+  "/work/stayyoung-platform/ai-funnel-editor.png": "עורך המשפכים: מתארים שינוי בצ'אט ורואים אותו בדף המכירה",
+  "/work/stayyoung-platform/automation-builder.png": "בונה האוטומציות: תרשים של טריגר ופעולה",
+  "/work/stayyoung-platform/fleet.png": "מסך הסוכנים: תרשים של הסוכנים והתפקידים",
+  "/work/stayyoung-platform/launcher.png": "מסך האפליקציות של הפלטפורמה: משפכים, AI, פיננסים והזמנות",
+  "/work/stayyoung-platform/platform-tour-v2-poster.png": "סיור בפלטפורמה: עורך המשפכים, האוטומציות, הסוכנים והאפליקציות",
+};
+
+/** The image description in the page's language; English when Hebrew is missing. */
+export function altFor(locale: Locale, src: string, en: string): string {
+  return locale === "he" ? (HE_ALT[src] ?? en) : en;
+}
+
 export type Dict = {
   toggleLabel: string; // label on the toggle = the OTHER language
   home: {
@@ -52,6 +73,15 @@ export type Dict = {
     ctaLinkedin: string; ctaPost: string;
     projectsLabel: string; moreLabel: string;
     elsewhereLabel: string; elsewhereSub: string; emailLabel: string;
+  };
+  /** Labels only a screen reader says. */
+  aria: {
+    switchLang: string;
+    toDark: string;
+    toLight: string;
+    appStore: string;
+    googlePlay: string;
+    systemOverview: string;
   };
   notFound: { code: string; title: string; body: string; back: string };
   caseStudy: {
@@ -101,6 +131,14 @@ export const DICT: Record<Locale, Dict> = {
       elsewhereLabel: "Elsewhere",
       elsewhereSub: "Where to find me online",
       emailLabel: "Email",
+    },
+    aria: {
+      switchLang: "Switch to Hebrew (עברית)",
+      toDark: "Switch to dark theme",
+      toLight: "Switch to light theme",
+      appStore: "Download on the App Store",
+      googlePlay: "Get it on Google Play",
+      systemOverview: "system overview",
     },
     notFound: {
       code: "404",
@@ -157,6 +195,14 @@ export const DICT: Record<Locale, Dict> = {
       elsewhereLabel: "איפה למצוא אותי",
       elsewhereSub: "קישורים ורשתות",
       emailLabel: "אימייל",
+    },
+    aria: {
+      switchLang: "מעבר לאנגלית (EN)",
+      toDark: "מעבר למצב כהה",
+      toLight: "מעבר למצב בהיר",
+      appStore: "הורדה מ-App Store",
+      googlePlay: "הורדה מ-Google Play",
+      systemOverview: "מבט על המערכת",
     },
     notFound: {
       code: "404",

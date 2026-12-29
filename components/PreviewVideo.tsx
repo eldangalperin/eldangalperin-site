@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import type { Project } from "@/lib/projects";
+import { altFor } from "@/lib/i18n/content";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 /** Muted, looping preview clip. No `autoPlay` attribute so SSR and first client
  *  render match (paused on the poster); we start playback on mount only when
@@ -14,6 +16,7 @@ export function PreviewVideo({
   preview: NonNullable<Project["preview"]>;
   className?: string;
 }) {
+  const { locale } = useLocale();
   const ref = useRef<HTMLVideoElement>(null);
   const shouldReduce = useReducedMotion();
 
@@ -29,7 +32,7 @@ export function PreviewVideo({
     <video
       ref={ref}
       poster={preview.poster}
-      aria-label={preview.alt}
+      aria-label={altFor(locale, preview.poster, preview.alt)}
       loop
       muted
       playsInline

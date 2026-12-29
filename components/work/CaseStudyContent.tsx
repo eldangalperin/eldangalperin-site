@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import { DICT, HE_CASE, HE_PROJECT } from "@/lib/i18n/content";
+import { altFor, DICT, HE_CASE, HE_PROJECT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { TerminalMotif } from "@/components/work/TerminalMotif";
@@ -46,7 +46,7 @@ export function CaseStudyContent({
         {galleryShots.map((s) => (
           <div key={s.src} className="frame overflow-hidden p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.src} alt={s.alt} className="w-full rounded-md object-cover" loading="lazy" />
+            <img src={s.src} alt={altFor(locale, s.src, s.alt)} className="w-full rounded-md object-cover" loading="lazy" />
           </div>
         ))}
       </div>
@@ -56,14 +56,14 @@ export function CaseStudyContent({
     <article className="mx-auto w-full max-w-[600px] px-4 pb-24">
       <div className="flex items-center justify-between pt-8">
         <Link href="/#work" className="text-sm text-text-mid hover:text-accent">
-          ← {t.back}
+          <Arrow>←</Arrow> {t.back}
         </Link>
       </div>
 
       <p className="mt-8 text-sm text-muted">
         {kicker} · <span dir="ltr">{project.year}</span>
       </p>
-      <h1 dir="ltr" className="mt-1 text-lg text-foreground">{project.title}</h1>
+      <h1 className="mt-1 text-lg text-foreground"><bdi>{project.title}</bdi></h1>
       <p className="mt-2 text-[15px] text-text-mid text-balance">{tagline}</p>
 
       {/* Hero — animated preview / lead screenshot / terminal motif. */}
@@ -77,12 +77,12 @@ export function CaseStudyContent({
         <div className="mt-6 flex justify-center">
           <div className={`frame overflow-hidden p-1.5 ${heroFrameClass}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={heroShot.src} alt={heroShot.alt} className="w-full rounded-md object-cover" />
+            <img src={heroShot.src} alt={altFor(locale, heroShot.src, heroShot.alt)} className="w-full rounded-md object-cover" />
           </div>
         </div>
       ) : isService && project.terminal ? (
         <div className="mt-6">
-          <TerminalMotif lines={project.terminal} label={`${project.title} — system overview`} />
+          <TerminalMotif lines={project.terminal} label={`${project.title}: ${DICT[locale].aria.systemOverview}`} />
         </div>
       ) : null}
 
@@ -137,13 +137,18 @@ export function CaseStudyContent({
           <Link href={`/work/${nextProject.slug}`} className="group text-end">
             <span className="block text-xs text-muted">{t.nextProject}</span>
             <span className="text-[15px] text-foreground group-hover:text-accent">
-              <span dir="ltr">{nextProject.title}</span> →
+              <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
             </span>
           </Link>
         </div>
       )}
     </article>
   );
+}
+
+/** A text arrow that points the other way in Hebrew. */
+function Arrow({ children }: { children: string }) {
+  return <span aria-hidden className="inline-block rtl:-scale-x-100">{children}</span>;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import { HE_PROJECT } from "@/lib/i18n/content";
+import { altFor, HE_PROJECT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { PhoneCarousel } from "@/components/home/PhoneCarousel";
@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const kicker = locale === "he" && he ? he.kicker : project.kicker;
   const shot = project.screenshots.find((s) => s.ready);
   const preview = project.preview;
-  const cardShots = project.cardShots;
+  const cardShots = project.cardShots?.map((s) => ({ ...s, alt: altFor(locale, s.src, s.alt) }));
 
   const mediaClass =
     "h-[92%] w-[92%] origin-top self-end rounded-t-md object-cover object-top";
@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={shot.src}
-            alt={shot.alt}
+            alt={altFor(locale, shot.src, shot.alt)}
             loading="lazy"
             className={`${mediaClass} motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]`}
           />
@@ -42,8 +42,8 @@ export function ProjectCard({ project }: { project: Project }) {
           <span dir="ltr" className="pb-6 font-mono text-xs text-faint">{project.title}</span>
         )}
       </div>
-      <p dir="ltr" className="mt-2 px-0.5 text-[15px] font-medium text-foreground transition-colors group-hover:text-accent">
-        {project.title}
+      <p className="mt-2 px-0.5 text-[15px] font-medium text-foreground transition-colors group-hover:text-accent">
+        <bdi>{project.title}</bdi>
       </p>
       <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>
     </Link>

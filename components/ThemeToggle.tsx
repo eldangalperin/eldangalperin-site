@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { DICT } from "@/lib/i18n/content";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 /** Light/dark toggle. Starts at "light" to match the server render (theme is
  *  not known at SSR time — there is no theme cookie), then syncs to the real
@@ -10,6 +12,7 @@ import { Moon, Sun } from "lucide-react";
  *  visitors, since the inline script patches <html> data-theme but not this
  *  button's own markup. */
 export function ThemeToggle() {
+  const t = DICT[useLocale().locale].aria;
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
@@ -32,7 +35,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={theme === "dark" ? t.toLight : t.toDark}
       className="inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground active:scale-95"
     >
       {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
