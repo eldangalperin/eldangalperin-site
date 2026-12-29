@@ -27,18 +27,17 @@ export type Project = {
   tagline: string;
   year: string;
   role: string;
-  /**
-   * "ui" projects render screenshots in device frames; "service" projects
-   * (bots, backends, agents — no UI) render a terminal motif instead.
-   */
-  kind?: "ui" | "service";
-  /** Lines shown in the terminal motif for service projects. */
+  /** Show `role` on the case study. Off where the wording isn't settled yet. */
+  showRole?: true;
+  /** Where the home page lists it: "client" and "own" as cards, "more" as a row. */
+  group: "client" | "own" | "more";
+  /** The screenshots show invented data; the case study says so. */
+  demoData?: true;
+  /** Lines of a terminal motif, the hero of a project with no screenshots. */
   terminal?: string[];
   /** Live/repo links shown on the case study. */
   links?: { label: string; href: string }[];
   stack: string[];
-  /** Card + case-study hero accent. */
-  featured?: boolean;
   published: boolean;
   problem: string;
   build: string[];
@@ -91,7 +90,7 @@ export const projects: Project[] = [
       "OpenAI",
       "Tailwind",
     ],
-    featured: true,
+    group: "client",
     published: true,
     problem:
       "Wellness guidance is generic and easy to drop. StayYoung set out to deliver a personalised, conversational experience that meets people in Hebrew, on mobile, and adapts over time — answering their questions in the moment, not after a search. That meant building a real product, not a landing page.",
@@ -156,7 +155,7 @@ export const projects: Project[] = [
       "PayPlus",
       "Meta Ads API",
     ],
-    featured: true,
+    group: "client",
     published: true,
     problem:
       "Running a subscription business means juggling funnels, payments, dunning, ads, finance, and support — usually across a dozen disconnected SaaS tools. This platform pulls all of it into one place, custom-built for how the business actually operates.",
@@ -206,7 +205,8 @@ export const projects: Project[] = [
       "A multi-agent spaceship-operations simulator: an orchestrator and ship-AI agents coordinating through a clean adapter protocol.",
     year: "2026",
     role: "Solo build",
-    kind: "service",
+    showRole: true,
+    group: "more",
     terminal: [
       "$ uv run bot-bench",
       "✓ merlin orchestrator online",

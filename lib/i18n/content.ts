@@ -1,3 +1,4 @@
+import type { Project } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 /**
@@ -43,6 +44,7 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
       "הפלטפורמה הפנימית שמריצה את העסק — משפכי מכירה, מנויים וחיובים, סוכני AI, פיננסים והזמנות, באפליקציית Next.js אחת.",
   },
   "spaceship-simulator-jarvis": {
+    title: "סימולטור חללית",
     kicker: "סימולציה מרובת‑סוכנים",
     role: "בנייה עצמאית",
     tagline:
@@ -72,15 +74,29 @@ export function altFor(locale: Locale, src: string, en: string): string {
   return locale === "he" ? (HE_ALT[src] ?? en) : en;
 }
 
+/** Small tools with no page of their own: plain rows in the "more" group. */
+export const MORE_ROWS: Record<Locale, { name: string; desc: string }[]> = {
+  en: [
+    { name: "Meeting pipeline", desc: "Turns a meeting recording into a Hebrew brief that waits for my review." },
+    { name: "mind", desc: "Memory for Claude Code: logs each session and brings the relevant notes into the next." },
+    { name: "Shopping agent", desc: "Learns taste and sizes and suggests a cart with links. It never buys." },
+  ],
+  he: [
+    { name: "צינור פגישות", desc: "הופך הקלטה של פגישה לסיכום בעברית שמחכה לבדיקה שלי." },
+    { name: "mind", desc: "זיכרון ל-Claude Code: שומר כל שיחה, ומביא את מה שרלוונטי לשיחה הבאה." },
+    { name: "סוכן קניות", desc: "לומד טעם ומידות ומציע עגלה עם קישורים. את הקנייה עושים לבד." },
+  ],
+};
+
 export type Dict = {
   toggleLabel: string; // label on the toggle = the OTHER language
   home: {
     greeting: string;
     intro2pre: string; intro2sy: string; intro2mid: string;
     intro2platform: string; intro2post: string;
-    ctaLead: string; ctaBook: string; ctaMid: string;
+    ctaLead: string; ctaEmail: string; ctaMid: string;
     ctaLinkedin: string; ctaPost: string;
-    projectsLabel: string; moreLabel: string;
+    groups: Record<Project["group"], string>;
     elsewhereLabel: string; elsewhereSub: string; emailLabel: string;
   };
   /** Labels only a screen reader says. */
@@ -98,6 +114,10 @@ export type Dict = {
     problem: string;
     built: string;
     impact: string;
+    /** Replaces `impact` on personal tools, which have a state, not results. */
+    status: string;
+    /** Caption under screenshots that show invented data. */
+    demoData: string;
     stack: string;
     nextProject: string;
   };
@@ -124,19 +144,18 @@ export const DICT: Record<Locale, Dict> = {
   en: {
     toggleLabel: "עברית",
     home: {
-      greeting: "Hi, I'm Eldan — a full-stack product engineer based in Israel.",
-      intro2pre: "I design, build, and ship products end to end. Recently: ",
+      greeting: "Hi, I'm Eldan. I build products and AI tools, from the first idea to people using them.",
+      intro2pre: "My biggest work so far is ",
       intro2sy: "StayYoung",
-      intro2mid: ", an AI wellness app, and its ",
-      intro2platform: "growth platform",
-      intro2post: ".",
-      ctaLead: "Want to work together? ",
-      ctaBook: "Book a call",
-      ctaMid: " or reach out on ",
+      intro2mid: ", a wellness app with an AI coach, and ",
+      intro2platform: "the platform",
+      intro2post: " that runs the business behind it. For myself, I build agents that take office work off my hands.",
+      ctaLead: "Want to talk about a project? ",
+      ctaEmail: "Email me",
+      ctaMid: " or message me on ",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
-      projectsLabel: "Projects",
-      moreLabel: "More",
+      groups: { client: "Client products", own: "Agents I built for myself", more: "More" },
       elsewhereLabel: "Elsewhere",
       elsewhereSub: "Where to find me online",
       emailLabel: "Email",
@@ -159,6 +178,8 @@ export const DICT: Record<Locale, Dict> = {
       problem: "The problem",
       built: "What I built",
       impact: "Impact",
+      status: "Where it stands",
+      demoData: "Demo data",
       stack: "Stack",
       nextProject: "next project",
     },
@@ -187,19 +208,18 @@ export const DICT: Record<Locale, Dict> = {
   he: {
     toggleLabel: "EN",
     home: {
-      greeting: "היי, אני אלדן — מהנדס מוצר Full-Stack מישראל.",
-      intro2pre: "אני מעצב, בונה ומשיק מוצרים מקצה לקצה. לאחרונה: ",
+      greeting: "היי, אני אלדן. אני בונה מוצרים וכלי AI, מהרעיון ועד שאנשים משתמשים בהם.",
+      intro2pre: "העבודה הגדולה שלי עד היום היא ",
       intro2sy: "StayYoung",
-      intro2mid: ", אפליקציית רווחה מבוססת AI, ו",
-      intro2platform: "פלטפורמת הצמיחה",
-      intro2post: " שלה.",
-      ctaLead: "רוצים לעבוד יחד? ",
-      ctaBook: "קבעו שיחה",
-      ctaMid: " או פנו אליי ב",
+      intro2mid: ", אפליקציית רווחה עם מאמן AI, ו",
+      intro2platform: "הפלטפורמה",
+      intro2post: " שמפעילה את העסק שמאחוריה. לעצמי אני בונה סוכנים שחוסכים לי עבודת משרד.",
+      ctaLead: "רוצים לדבר על פרויקט? כתבו לי ",
+      ctaEmail: "במייל",
+      ctaMid: " או ב-",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
-      projectsLabel: "פרויקטים",
-      moreLabel: "עוד",
+      groups: { client: "מוצרים ללקוחות", own: "סוכנים שבניתי לעצמי", more: "עוד" },
       elsewhereLabel: "איפה למצוא אותי",
       elsewhereSub: "קישורים ורשתות",
       emailLabel: "אימייל",
@@ -222,6 +242,8 @@ export const DICT: Record<Locale, Dict> = {
       problem: "האתגר",
       built: "מה בניתי",
       impact: "תוצאות",
+      status: "מצב היום",
+      demoData: "נתוני הדגמה",
       stack: "סטאק",
       nextProject: "הפרויקט הבא",
     },

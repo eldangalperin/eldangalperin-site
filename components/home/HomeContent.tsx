@@ -2,23 +2,25 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { publishedProjects } from "@/lib/projects";
-import { DICT } from "@/lib/i18n/content";
+import { publishedProjects, type Project } from "@/lib/projects";
+import { DICT, MORE_ROWS } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
 import { projectCopy } from "@/lib/i18n/project-copy";
 import { site } from "@/lib/site";
+import { Arrow } from "@/components/Arrow";
 import { ProjectCard } from "@/components/home/ProjectCard";
 import { EmailReveal } from "@/components/home/EmailReveal";
+
+const inGroup = (g: Project["group"]) => publishedProjects.filter((p) => p.group === g);
+const CARD_GROUPS = (["client", "own"] as const).filter((g) => inGroup(g).length > 0);
+const ROW = "flex flex-col gap-0.5 border-b border-border py-3 last:border-b-0 sm:flex-row sm:gap-4";
+const ROW_NAME = "text-sm sm:w-36 sm:shrink-0";
+const ROW_DESC = "text-[13px] leading-relaxed text-muted";
 
 export function HomeContent() {
   const { locale } = useLocale();
   const t = DICT[locale].home;
-  // Render contract: the home page shows `featured` projects as cards and
-  // `kind: "service"` projects in the "More" list. A published project that is
-  // NEITHER would render nowhere — mark any new project as one or the other.
-  const featured = publishedProjects.filter((p) => p.featured);
-  const services = publishedProjects.filter((p) => p.kind === "service");
   const shouldReduce = useReducedMotion();
 
   return (
@@ -40,56 +42,62 @@ export function HomeContent() {
         </p>
         <p>
           {t.ctaLead}
-          <a href="#contact" className="link-sweep">{t.ctaBook}</a>
+          <a href="#contact" className="link-sweep">{t.ctaEmail}</a>
           {t.ctaMid}
           <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep">{t.ctaLinkedin}</a>
           {t.ctaPost}
         </p>
       </motion.section>
 
-      {/* Projects — featured, as cards. */}
-      <section id="work" className="mt-10 scroll-mt-20">
-        <h2 className="text-[15px] font-normal text-muted">{t.projectsLabel}</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {featured.map((p, i) => (
-            <motion.div
-              key={p.slug}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                duration: shouldReduce ? 0 : 0.45,
-                delay: shouldReduce ? 0 : i * 0.06,
-                ease: "easeOut",
-              }}
-            >
-              <ProjectCard project={p} />
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* More — service projects, as a spotlight-hover list. */}
-      {services.length > 0 && (
-        <section id="more" className="mt-10 scroll-mt-20">
-          <h2 className="text-[15px] font-normal text-muted">{t.moreLabel}</h2>
-          <div className="spotlight mt-4">
-            {services.map((p) => {
-              const { title, kicker } = projectCopy(p, locale);
-              return (
-                <Link
-                  key={p.slug}
-                  href={localePath(locale, `/work/${p.slug}`)}
-                  className="spot-row flex items-baseline justify-between gap-4 rounded border-b border-border px-2 py-3 last:border-b-0 -mx-2"
-                >
-                  <span className="text-sm">{title}</span>
-                  <span className="max-w-[52%] text-end text-[13px] text-muted text-balance">{kicker}</span>
-                </Link>
-              );
-            })}
+      {/* Client work, then own agents, as cards. The first group is #work. */}
+      {CARD_GROUPS.map((group, g) => (
+        <section key={group} id={g === 0 ? "work" : group} className="mt-10 scroll-mt-20">
+          <h2 className="text-[15px] font-normal text-muted">{t.groups[group]}</h2>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {inGroup(group).map((p, i) => (
+              <motion.div
+                key={p.slug}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: shouldReduce ? 0 : 0.45,
+                  delay: shouldReduce ? 0 : i * 0.06,
+                  ease: "easeOut",
+                }}
+              >
+                <ProjectCard project={p} />
+              </motion.div>
+            ))}
           </div>
         </section>
-      )}
+      ))}
+
+      {/* More: small tools as plain rows, then projects with a page as links. */}
+      <section id="more" className="mt-10 scroll-mt-20">
+        <h2 className="text-[15px] font-normal text-muted">{t.groups.more}</h2>
+        <ul className="mt-1">
+          {MORE_ROWS[locale].map((r) => (
+            <li key={r.name} className={ROW}>
+              <span className={ROW_NAME}><bdi>{r.name}</bdi></span>
+              <span className={ROW_DESC}>{r.desc}</span>
+            </li>
+          ))}
+          {inGroup("more").map((p) => {
+            const { title, kicker } = projectCopy(p, locale);
+            return (
+              <li key={p.slug} className="border-b border-border last:border-b-0">
+                <Link href={localePath(locale, `/work/${p.slug}`)} className={`group ${ROW}`}>
+                  <span className={`${ROW_NAME} transition-colors group-hover:text-accent`}>
+                    <bdi>{title}</bdi> <Arrow>→</Arrow>
+                  </span>
+                  <span className={ROW_DESC}>{kicker}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       {/* Elsewhere — contact + links. */}
       <section id="contact" className="mt-16 scroll-mt-20">

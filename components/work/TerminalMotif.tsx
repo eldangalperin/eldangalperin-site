@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-/** A synthetic terminal motif for "service" projects (bots, agents, backends)
- *  that have no UI to screenshot. It's a designed illustration — not a real
+/** A synthetic terminal motif for projects with no UI to screenshot (bots, agents,
+ *  backends). It's a designed illustration — not a real
  *  session capture — so it shows the shape of the system without any real data.
  *  Lines fade in top-to-bottom on mount; motion is disabled under
  *  reduced-motion, where every line simply renders. */

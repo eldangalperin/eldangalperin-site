@@ -6,6 +6,7 @@ import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
 import { projectCopy } from "@/lib/i18n/project-copy";
+import { Arrow } from "@/components/Arrow";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { TerminalMotif } from "@/components/work/TerminalMotif";
 import { StoreBadge, isStoreLink } from "@/components/work/StoreBadges";
@@ -19,13 +20,12 @@ export function CaseStudyContent({
 }) {
   const { locale } = useLocale();
   const t = DICT[locale].caseStudy;
-  const { title, kicker, tagline, problem, build, impact } = projectCopy(project, locale);
+  const { title, kicker, tagline, role, problem, build, impact } = projectCopy(project, locale);
 
   const shots = project.screenshots.filter((s) => s.ready);
   const isPhone = (shots[0]?.frame ?? "browser") === "phone";
-  const isService = project.kind === "service";
   // The hero is the animated preview when present; otherwise the first
-  // screenshot; otherwise (a UI-less service) the terminal motif. Whatever the
+  // screenshot; otherwise (no screenshots) the terminal motif. Whatever the
   // hero consumes is removed from the gallery so it never shows twice.
   const heroShot = !project.preview && shots.length > 0 ? shots[0] : null;
   const galleryShots = heroShot ? shots.slice(1) : shots;
@@ -33,6 +33,10 @@ export function CaseStudyContent({
 
   const storeLinks = (project.links ?? []).filter((l) => isStoreLink(l.href));
   const otherLinks = (project.links ?? []).filter((l) => !isStoreLink(l.href));
+
+  const demoNote = project.demoData ? (
+    <p className="mt-2 text-center text-xs text-muted">{t.demoData}</p>
+  ) : null;
 
   const gallery =
     galleryShots.length > 0 ? (
@@ -58,6 +62,7 @@ export function CaseStudyContent({
         {kicker} · <span dir="ltr">{project.year}</span>
       </p>
       <h1 className="mt-1 text-lg text-foreground"><bdi>{title}</bdi></h1>
+      {project.showRole && <p className="mt-0.5 text-sm text-muted">{role}</p>}
       <p className="mt-2 text-[15px] text-text-mid text-balance">{tagline}</p>
 
       {/* Hero — animated preview / lead screenshot / terminal motif. */}
@@ -74,11 +79,12 @@ export function CaseStudyContent({
             <img src={heroShot.src} alt={altFor(locale, heroShot.src, heroShot.alt)} className="w-full rounded-md object-cover" />
           </div>
         </div>
-      ) : isService && project.terminal ? (
+      ) : project.terminal ? (
         <div className="mt-6">
           <TerminalMotif lines={project.terminal} label={`${title}: ${DICT[locale].aria.systemOverview}`} />
         </div>
       ) : null}
+      {demoNote}
 
       {(storeLinks.length > 0 || otherLinks.length > 0) && (
         <div className="mt-6 flex flex-wrap items-center gap-3" dir="ltr">
@@ -107,8 +113,9 @@ export function CaseStudyContent({
       {/* Gallery sits with the "Built" narrative — the product shown right where
           the work is described, rather than dumped above all the text. */}
       {gallery}
+      {gallery && demoNote}
 
-      <Section title={t.impact}>
+      <Section title={project.group === "own" ? t.status : t.impact}>
         <ul className="flex flex-col gap-2 text-[15px] leading-relaxed text-text-mid">
           {impact.map((b, i) => (
             <li key={i}>{b}</li>
@@ -136,11 +143,6 @@ export function CaseStudyContent({
       </div>
     </article>
   );
-}
-
-/** A text arrow that points the other way in Hebrew. */
-function Arrow({ children }: { children: string }) {
-  return <span aria-hidden className="inline-block rtl:-scale-x-100">{children}</span>;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
