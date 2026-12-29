@@ -13,3 +13,9 @@ export function switchLocalePath(pathname: string, to: Locale): string {
     pathname === "/he" ? "/" : pathname.startsWith("/he/") ? pathname.slice(3) : pathname;
   return localePath(to, bare);
 }
+
+/** Remembers a language picked with the toggle. Read only by the "/" redirects
+ *  in next.config.ts; the pages themselves never look at it. */
+export function langChoiceCookie(to: Locale): string {
+  return `lang_choice=${to}; path=/; max-age=31536000; samesite=lax`;
+}

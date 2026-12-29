@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     return [
       // Case study removed 2026-12; old links land on the home page.
       { source: "/work/whatsapp-assistant", destination: "/", permanent: false },
+      // Home page only: whoever picked Hebrew (on this site or the old one), or
+      // has it first in the browser, gets /he. Picking English always wins.
+      { source: "/", has: [{ type: "cookie", key: "lang_choice", value: "he" }], destination: "/he", permanent: false },
+      { source: "/", has: [{ type: "cookie", key: "locale", value: "he" }], missing: [{ type: "cookie", key: "lang_choice" }], destination: "/he", permanent: false },
+      { source: "/", has: [{ type: "header", key: "accept-language", value: "(?:he|iw)(?:[-,;].*)?" }], missing: [{ type: "cookie", key: "lang_choice" }], destination: "/he", permanent: false },
     ];
   },
 };
