@@ -71,6 +71,12 @@ describe("images", () => {
     expect(HE_ALT[src]).toMatch(/[א-ת]/);
   });
 
+  // A wide window is unreadable at phone width.
+  it.each(getProject("bookkeeping-agent")!.screenshots)("$src has a phone version", (s) => {
+    expect(s.phoneSrc).toBeDefined();
+    expect(existsSync(`public${s.phoneSrc}`)).toBe(true);
+  });
+
   it("describes an image in the page's language", () => {
     const src = "/work/stayyoung-platform/fleet.png";
     expect(altFor("he", src, "The agents screen")).toBe("מסך הסוכנים: תרשים של הסוכנים והתפקידים");

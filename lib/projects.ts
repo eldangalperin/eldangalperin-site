@@ -12,6 +12,8 @@ export type Screenshot = {
   alt: string;
   /** Visual frame to render the shot in. */
   frame?: "browser" | "phone" | "none";
+  /** The same screen from a narrow window, served on phones. */
+  phoneSrc?: string;
   /**
    * Set to true once a real asset exists at `src`. Until then a branded
    * placeholder renders in its place (so there are no broken images).
@@ -255,9 +257,9 @@ export const projects: Project[] = [
     // Captured 2026-12-29 from the dashboard running locally against a mock
     // server: every name and amount is invented.
     screenshots: [
-      { src: "/work/bookkeeping-agent/overview.png", alt: "Monthly overview: VAT status, income against expenses, and what's missing", frame: "browser", ready: true },
-      { src: "/work/bookkeeping-agent/documents.png", alt: "The document list, with vendor, amount and category", frame: "browser", ready: true },
-      { src: "/work/bookkeeping-agent/packages.png", alt: "The monthly packages for the accountant", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/overview.png", phoneSrc: "/work/bookkeeping-agent/overview-phone.png", alt: "Monthly overview: VAT status, income against expenses, and what's missing", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/documents.png", phoneSrc: "/work/bookkeeping-agent/documents-phone.png", alt: "The document list, with vendor, amount and category", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/packages.png", phoneSrc: "/work/bookkeeping-agent/packages-phone.png", alt: "The monthly packages for the accountant", frame: "browser", ready: true },
     ],
     // The same overview in a narrow window, so the sums are legible on the card.
     cardImage: {

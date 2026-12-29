@@ -1,0 +1,23 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, it } from "vitest";
+import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { getProject } from "@/lib/projects";
+import { CaseStudyContent } from "./CaseStudyContent";
+
+const page = (slug: string) =>
+  renderToStaticMarkup(
+    <LocaleProvider locale="he">
+      <CaseStudyContent project={getProject(slug)!} nextProject={{ slug: "stayyoung", title: "StayYoung" }} />
+    </LocaleProvider>,
+  );
+
+it("serves the phone version of every wide shot on a small screen", () => {
+  const html = page("bookkeeping-agent");
+  for (const name of ["overview", "documents", "packages"]) {
+    expect(html).toContain(`<source media="(max-width: 639px)" srcSet="/work/bookkeeping-agent/${name}-phone.png"/>`);
+  }
+});
+
+it("adds no phone source to a shot that has none", () => {
+  expect(page("dani")).not.toContain("<source");
+});

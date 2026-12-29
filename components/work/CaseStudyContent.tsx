@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { Project } from "@/lib/projects";
+import type { Project, Screenshot } from "@/lib/projects";
 import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
@@ -45,8 +45,7 @@ export function CaseStudyContent({
       <div className={`mt-6 grid gap-3 ${galleryCols}`}>
         {galleryShots.map((s) => (
           <div key={s.src} className="frame overflow-hidden p-1.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.src} alt={altFor(locale, s.src, s.alt)} className="w-full rounded-md object-cover" loading="lazy" />
+            <Shot shot={s} loading="lazy" />
           </div>
         ))}
       </div>
@@ -77,8 +76,7 @@ export function CaseStudyContent({
       ) : heroShot ? (
         <div className="mt-6 flex justify-center">
           <div className={`frame overflow-hidden p-1.5 ${heroFrameClass}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={heroShot.src} alt={altFor(locale, heroShot.src, heroShot.alt)} className="w-full rounded-md object-cover" />
+            <Shot shot={heroShot} />
           </div>
         </div>
       ) : project.terminal ? (
@@ -144,6 +142,18 @@ export function CaseStudyContent({
         </Link>
       </div>
     </article>
+  );
+}
+
+/** A screenshot; phones get its narrow version, when there is one. */
+function Shot({ shot, loading }: { shot: Screenshot; loading?: "lazy" }) {
+  const { locale } = useLocale();
+  return (
+    <picture>
+      {shot.phoneSrc && <source media="(max-width: 639px)" srcSet={shot.phoneSrc} />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={shot.src} alt={altFor(locale, shot.src, shot.alt)} className="w-full rounded-md object-cover" loading={loading} />
+    </picture>
   );
 }
 
