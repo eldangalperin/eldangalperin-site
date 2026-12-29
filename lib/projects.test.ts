@@ -108,7 +108,7 @@ describe("images", () => {
   });
 });
 
-describe("phone shots on a home card", () => {
+describe("image shape on a home card", () => {
   const size = (src: string) => {
     const b = readFileSync(`public${src}`);
     return b.readUInt32BE(16) / b.readUInt32BE(20);
@@ -117,5 +117,10 @@ describe("phone shots on a home card", () => {
   // The frame is 1170 by 1992; another ratio crops the sides of the screen.
   it.each(publishedProjects.flatMap((p) => p.cardShots ?? []))("$src fits the frame", ({ src }) => {
     expect(size(src)).toBeCloseTo(1170 / 1992, 2);
+  });
+
+  // On a desktop the card is about 1.5 wide to 1 high; a wider image loses its sides.
+  it.each(publishedProjects.flatMap((p) => p.cardImage ?? []))("$src keeps its sides", ({ src }) => {
+    expect(size(src)).toBeLessThanOrEqual(1.51);
   });
 });
