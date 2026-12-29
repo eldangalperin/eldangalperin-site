@@ -47,7 +47,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <bdi>{title}</bdi>
       </p>
       <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>
-      {project.demoData && <p className="mt-0.5 px-0.5 text-xs text-muted">{DICT[locale].caseStudy.demoData}</p>}
+      {(project.demoData || project.cardImage?.demoData) && <p className="mt-0.5 px-0.5 text-xs text-muted">{DICT[locale].caseStudy.demoData}</p>}
     </Link>
   );
 }

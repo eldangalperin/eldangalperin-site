@@ -18,6 +18,17 @@ describe("published copy", () => {
     "running the business",
     "הלשכה וכתיבת התוכן מופעלות", // only some of Dani's tasks are on
     "The secretary and content-writing tasks are switched on",
+    // Parts of StayYoung that others built, or work that was shared (2026-12).
+    "Founding",
+    "מייסד",
+    "owned end to end",
+    "Owned the full stack",
+    "אחריות מלאה",
+    "embedded meeting booking",
+    "קביעת פגישות מובנית",
+    "Meta Ads",
+    "own knowledge base",
+    "בסיס ידע",
   ])("no longer says %s", (claim) => {
     expect(all).not.toContain(claim);
   });
@@ -43,9 +54,19 @@ describe("home page groups", () => {
     expect(MORE_ROWS.en.map((r) => r.name)).toEqual(["Meeting pipeline", "mind", "Shopping agent"]);
   });
 
-  // Role and years on the client work wait for Eldan's wording.
-  it("shows the role only where it is settled", () => {
-    expect(publishedProjects.filter((p) => p.showRole && p.group === "client")).toEqual([]);
+  it("says what Eldan's part was in the client work", () => {
+    const credit = (slug: string) => {
+      const p = getProject(slug)!;
+      return [p.showRole, p.role, HE_PROJECT[slug].role, p.year];
+    };
+    expect(credit("stayyoung")).toEqual([true, "Lead developer", "הובלת פיתוח", "2025–26"]);
+    expect(credit("stayyoung-platform")).toEqual([true, "Lead developer", "הובלת פיתוח", "2026"]);
+  });
+
+  it("credits the funnel engine to the team", () => {
+    const funnel = (lines: string[], word: RegExp) => lines.filter((l) => word.test(l));
+    expect(funnel(getProject("stayyoung-platform")!.build, /funnel/i)).toEqual([expect.stringContaining("with the team")]);
+    expect(funnel(HE_CASE["stayyoung-platform"].build, /משפכים/)).toEqual([expect.stringContaining("עם הצוות")]);
   });
 });
 

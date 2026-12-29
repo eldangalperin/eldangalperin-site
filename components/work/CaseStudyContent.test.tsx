@@ -21,3 +21,9 @@ it("serves the phone version of every wide shot on a small screen", () => {
 it("adds no phone source to a shot that has none", () => {
   expect(page("dani")).not.toContain("<source");
 });
+
+it("marks only the screenshot that shows invented data", () => {
+  const html = page("stayyoung-platform");
+  expect(html.match(/נתוני הדגמה/g)).toHaveLength(1);
+  expect(html).toMatch(/recovery\.png"[^>]*><\/picture><p[^>]*>נתוני הדגמה/);
+});

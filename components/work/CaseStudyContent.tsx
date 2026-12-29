@@ -34,9 +34,8 @@ export function CaseStudyContent({
   const storeLinks = (project.links ?? []).filter((l) => isStoreLink(l.href));
   const otherLinks = (project.links ?? []).filter((l) => !isStoreLink(l.href));
 
-  const demoNote = project.demoData ? (
-    <p className="mt-2 text-center text-xs text-muted">{t.demoData}</p>
-  ) : null;
+  const demoLabel = <p className="mt-2 text-center text-xs text-muted">{t.demoData}</p>;
+  const demoNote = project.demoData ? demoLabel : null;
 
   // Two phones fill the row as a pair; more go three across.
   const galleryCols = !isPhone ? "grid-cols-1" : galleryShots.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
@@ -46,6 +45,7 @@ export function CaseStudyContent({
         {galleryShots.map((s) => (
           <div key={s.src} className="frame overflow-hidden p-1.5">
             <Shot shot={s} loading="lazy" />
+            {s.demoData && demoLabel}
           </div>
         ))}
       </div>

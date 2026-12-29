@@ -19,6 +19,8 @@ export type Screenshot = {
    * placeholder renders in its place (so there are no broken images).
    */
   ready?: boolean;
+  /** This shot shows invented data, while the project's other shots are real. */
+  demoData?: true;
 };
 
 export type Project = {
@@ -33,7 +35,7 @@ export type Project = {
   showRole?: true;
   /** Where the home page lists it: "client" and "own" as cards, "more" as a row. */
   group: "client" | "own" | "more";
-  /** The screenshots show invented data; the card and the case study say so. */
+  /** All the screenshots show invented data; the card and the case study say so. */
   demoData?: true;
   /** Lines of a terminal motif, the hero of a project with no screenshots. */
   terminal?: string[];
@@ -63,7 +65,7 @@ export type Project = {
    * A close crop for the home card, for a desktop screen whose text is too
    * small to read at card size. Used instead of `preview` on the card only.
    */
-  cardImage?: { src: string; alt: string };
+  cardImage?: { src: string; alt: string; demoData?: true };
 };
 
 export const projects: Project[] = [
@@ -72,9 +74,10 @@ export const projects: Project[] = [
     title: "StayYoung",
     kicker: "AI wellness app",
     tagline:
-      "A live, AI-driven wellness app — owned end to end, from the member experience to Tovi, the in-app AI coach, to the platform behind it.",
+      "A live wellness app with an AI coach. I led development, from the member experience to the system behind it.",
     year: "2025–26",
-    role: "Founding / lead full-stack engineer",
+    role: "Lead developer",
+    showRole: true,
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/stayyoung/id6759099350" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=stayyoung.app.lovable" },
@@ -97,7 +100,7 @@ export const projects: Project[] = [
     problem:
       "Wellness guidance is generic and easy to drop. StayYoung set out to deliver a personalised, conversational experience that meets people in Hebrew, on mobile, and adapts over time — answering their questions in the moment, not after a search. That meant building a real product, not a landing page.",
     build: [
-      "Owned the full stack end to end — the member app, Tovi the in-app AI coach, and the subscription, billing, and funnel platform that runs the business side.",
+      "Led development of the member app, Tovi and the subscription system.",
       "Built Tovi, the AI coach: scoped prompts, streaming Hebrew replies, per-member context persisted across MongoDB + MySQL, and guardrails that keep answers safe and on-brand.",
       "Designed a Hebrew-first, RTL-correct UI system on React + Tailwind + shadcn that stays fast on a mid-range phone.",
       "Modelled the data in PostgreSQL with row-level security and SECURITY DEFINER RPCs; auth, OTP, and notification flows run through Supabase Edge Functions.",
@@ -145,8 +148,9 @@ export const projects: Project[] = [
     kicker: "business & growth hub",
     tagline:
       "The internal platform that runs the business — sales funnels, subscription billing, AI agents, finance, and bookings, in one Next.js app.",
-    year: "2025–26",
-    role: "Solo build",
+    year: "2026",
+    role: "Lead developer",
+    showRole: true,
     stack: [
       "Next.js 16",
       "React 19",
@@ -155,16 +159,15 @@ export const projects: Project[] = [
       "NextAuth",
       "Vercel AI SDK",
       "PayPlus",
-      "Meta Ads API",
     ],
     group: "client",
     published: true,
     problem:
       "Running a subscription business means juggling funnels, payments, dunning, ads, finance, and support — usually across a dozen disconnected SaaS tools. This platform pulls all of it into one place, custom-built for how the business actually operates.",
     build: [
-      "A multi-step funnel engine (optin → sales → upsell → downsell → thank-you) with a visual step builder and AI-assisted editing.",
-      "Subscription billing on PayPlus with automated dunning, retries, and cron-driven reconciliation — plus a WooCommerce migration path.",
-      "Per-agent AI assistants (own knowledge base, sandbox, analytics), a finance dashboard (cashflow, P&L, VAT, forecasts), embedded meeting booking, and Meta Ads integration.",
+      "Built the subscription billing on PayPlus: recurring charges, automatic retries, reminders by email, SMS and WhatsApp, and scheduled reconciliation. Also the migration from WooCommerce.",
+      "Built the finance dashboard: cashflow, P&L, VAT and forecasts.",
+      "Developed the funnel engine with the team: a visual step builder, from the opt-in page to the thank-you page, with AI-assisted editing.",
     ],
     impact: [
       "Runs a live subscription business, from the sales page to the monthly charge.",
@@ -181,16 +184,18 @@ export const projects: Project[] = [
     // editor → automation → fleet → launcher (a horizontal slide at a *fixed*
     // zoom — "flipping through the platform"); no pan/drag (it read as aimless).
     screenshots: [
+      { src: "/work/stayyoung-platform/recovery.png", phoneSrc: "/work/stayyoung-platform/card-recovery.png", alt: "StayYoung platform — failed payments: who will be charged again, who got a reminder, and how much was recovered", frame: "browser", ready: true, demoData: true },
       { src: "/work/stayyoung-platform/ai-funnel-editor.png", alt: "StayYoung platform — the AI funnel editor: describe a change in chat and see it applied live on the sales page", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/automation-builder.png", alt: "StayYoung platform — the automation builder: a visual trigger → webhook → exit workflow on a flow canvas", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/fleet.png", alt: "StayYoung platform — the agents screen: a chart of the agents and their roles", frame: "browser", ready: true },
       { src: "/work/stayyoung-platform/launcher.png", alt: "StayYoung platform — the app suite: funnels, AI, finance, and bookings in one place", frame: "browser", ready: true },
     ],
-    // automation-builder.png cropped to its two nodes (960x540 at 347,212), so
-    // both stay whole in the phone card (16:9) and the desktop card (~1.43:1).
+    // The recovery screen on invented customers, rendered outside the hub
+    // (.demo/recovery). Its four figures stay readable at card size.
     cardImage: {
-      src: "/work/stayyoung-platform/card-automation.png",
-      alt: "The automation builder: a cancelled subscription triggers a webhook",
+      src: "/work/stayyoung-platform/card-recovery.png",
+      alt: "Failed-payment recovery: subscriptions at risk, recovered, and the recovery rate",
+      demoData: true,
     },
     preview: {
       mp4: "/work/stayyoung-platform/platform-tour-v2.mp4",
