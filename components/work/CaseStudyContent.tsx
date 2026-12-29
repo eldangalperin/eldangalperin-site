@@ -38,7 +38,8 @@ export function CaseStudyContent({
   const demoNote = project.demoData ? demoLabel : null;
 
   // Two phones fill the row as a pair; more go three across.
-  const galleryCols = !isPhone ? "grid-cols-1" : galleryShots.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
+  const phoneGallery = isPhone || galleryShots.every((s) => s.frame === "phone");
+  const galleryCols = !phoneGallery ? "grid-cols-1" : galleryShots.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
   const gallery =
     galleryShots.length > 0 ? (
       <div className={`mt-6 grid gap-3 ${galleryCols}`}>

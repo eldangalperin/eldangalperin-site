@@ -27,3 +27,9 @@ it("marks only the screenshot that shows invented data", () => {
   expect(html.match(/נתוני הדגמה/g)).toHaveLength(1);
   expect(html).toMatch(/recovery\.png"[^>]*><\/picture><p[^>]*>נתוני הדגמה/);
 });
+
+it("shows phone shots side by side under a wide hero", () => {
+  const html = page("apartment-finder");
+  expect(html).toMatch(/grid-cols-2"><div[^>]*>.*alert\.png/);
+  expect(page("bookkeeping-agent")).toContain("grid-cols-1");
+});

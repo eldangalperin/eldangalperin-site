@@ -14,7 +14,7 @@ const card = (slug: string, locale: Locale) =>
 
 // The invented sums on the card must not read as Eldan's real income.
 describe("demo data on a card", () => {
-  it.each(["dani", "bookkeeping-agent", "stayyoung-platform"])("%s says so in both languages", (slug) => {
+  it.each(["dani", "bookkeeping-agent", "shopping-agent", "apartment-finder", "stayyoung-platform"])("%s says so in both languages", (slug) => {
     expect(card(slug, "he")).toContain("נתוני הדגמה");
     expect(card(slug, "en")).toContain("Demo data");
   });

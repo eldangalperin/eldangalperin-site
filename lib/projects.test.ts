@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { altFor, DICT, HE_ALT, HE_CASE, HE_PROJECT, MORE_ROWS } from "@/lib/i18n/content";
 import { getProject, projects, publishedProjects, type Project } from "./projects";
@@ -45,13 +45,13 @@ describe("home page groups", () => {
 
   it("sorts every project into a group", () => {
     expect(slugs("client")).toEqual(["stayyoung", "stayyoung-platform"]);
-    expect(slugs("own")).toEqual(["dani", "bookkeeping-agent"]);
+    expect(slugs("own")).toEqual(["dani", "bookkeeping-agent", "shopping-agent", "apartment-finder"]);
     expect(slugs("more")).toEqual(["spaceship-simulator-jarvis"]);
   });
 
   it("lists the small tools in both languages, in the same order", () => {
-    expect(MORE_ROWS.he.map((r) => r.name)).toEqual(["צינור פגישות", "mind", "סוכן קניות"]);
-    expect(MORE_ROWS.en.map((r) => r.name)).toEqual(["Meeting pipeline", "mind", "Shopping agent"]);
+    expect(MORE_ROWS.he.map((r) => r.name)).toEqual(["צינור פגישות", "mind"]);
+    expect(MORE_ROWS.en.map((r) => r.name)).toEqual(["Meeting pipeline", "mind"]);
   });
 
   it("says what Eldan's part was in the client work", () => {
@@ -95,7 +95,8 @@ describe("images", () => {
   });
 
   // A wide window is unreadable at phone width.
-  it.each(getProject("bookkeeping-agent")!.screenshots)("$src has a phone version", (s) => {
+  const wide = ["bookkeeping-agent", "apartment-finder"].flatMap((slug) => getProject(slug)?.screenshots ?? []);
+  it.each(wide.filter((s) => s.frame === "browser"))("$src has a phone version", (s) => {
     expect(s.phoneSrc).toBeDefined();
     expect(existsSync(`public${s.phoneSrc}`)).toBe(true);
   });
@@ -104,5 +105,17 @@ describe("images", () => {
     const src = "/work/stayyoung-platform/fleet.png";
     expect(altFor("he", src, "The agents screen")).toBe("מסך הסוכנים: תרשים של הסוכנים והתפקידים");
     expect(altFor("en", src, "The agents screen")).toBe("The agents screen");
+  });
+});
+
+describe("phone shots on a home card", () => {
+  const size = (src: string) => {
+    const b = readFileSync(`public${src}`);
+    return b.readUInt32BE(16) / b.readUInt32BE(20);
+  };
+
+  // The frame is 1170 by 1992; another ratio crops the sides of the screen.
+  it.each(publishedProjects.flatMap((p) => p.cardShots ?? []))("$src fits the frame", ({ src }) => {
+    expect(size(src)).toBeCloseTo(1170 / 1992, 2);
   });
 });

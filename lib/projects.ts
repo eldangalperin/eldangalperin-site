@@ -273,6 +273,72 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "shopping-agent",
+    title: "Shopping Agent",
+    kicker: "Finds clothes in my size and taste",
+    tagline:
+      "You tell it what you're after, and it comes back with a suggested cart: price, size, link, and why each item suits you.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    demoData: true,
+    stack: ["Python", "Claude Agent SDK", "Playwright", "SQLite", "Telegram"],
+    published: true,
+    problem:
+      "Buying clothes online is mostly searching: which shop, which size, and whether it goes with what's already in the closet.",
+    build: [
+      "A getting-to-know-you chat about style, colors and sizes, plus reading clothing labels from a photo.",
+      "A suggested cart with a reason for every item. Prices come only from the product page, and anything it couldn't verify is marked.",
+      "A weekly pick of up to three items, and an alert when the price of something I liked drops.",
+      "The agent never buys. It opens pages and reads them, and I do the buying.",
+    ],
+    impact: ["Running for me since December 2026. A personal tool, not a public service."],
+    // Captured 2026-12-29: the agent's own message templates with invented
+    // products and an invented shop, in a plain chat frame.
+    screenshots: [
+      { src: "/work/shopping-agent/cart.png", alt: "A request for summer clothes, and the suggested cart with prices, sizes and reasons", frame: "phone", ready: true },
+      { src: "/work/shopping-agent/label.png", alt: "A photo of a jeans label, and the agent saving the size and cut", frame: "phone", ready: true },
+      { src: "/work/shopping-agent/price.png", alt: "A price-drop alert, then a question about how the item fits", frame: "phone", ready: true },
+    ],
+    cardShots: [
+      { src: "/work/shopping-agent/cart.png", alt: "A request for summer clothes, and the suggested cart with prices, sizes and reasons" },
+      { src: "/work/shopping-agent/label.png", alt: "A photo of a jeans label, and the agent saving the size and cut" },
+      { src: "/work/shopping-agent/price.png", alt: "A price-drop alert, then a question about how the item fits" },
+    ],
+  },
+  {
+    slug: "apartment-finder",
+    title: "Apartment Finder",
+    kicker: "Rentals, with the noise around them",
+    tagline:
+      "Shows every rental on a map with the noise and construction around it, and sends a message when a good match comes up.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    demoData: true,
+    stack: ["Python", "Claude", "Leaflet", "OpenStreetMap", "Telegram"],
+    published: true,
+    problem:
+      "A listing won't tell you there's a building site across the street or a main road under the window. And good apartments go fast.",
+    build: [
+      "A map of roads, schools, building sites and permits, with a noise score for every apartment. The score is an estimate based on distance, not a measurement.",
+      "A check of the asking price against similar apartments in the area.",
+      "An instant message for a strong match, and one evening summary for the rest.",
+      "It learns what I like from my ratings, and from what I write back to the bot.",
+    ],
+    impact: ["Built for my own apartment search in autumn 2026. A personal tool, not a public service."],
+    // Captured 2026-12-29: the tool's own map page and message template, with an
+    // invented neighbourhood and invented apartments.
+    screenshots: [
+      { src: "/work/apartment-finder/map.png", phoneSrc: "/work/apartment-finder/map-phone.png", alt: "The map: apartments by price, with noisy areas marked around them", frame: "browser", ready: true },
+      { src: "/work/apartment-finder/alert.png", alt: "Alerts for two apartments: price, noise, match and what's good about them", frame: "phone", ready: true },
+      { src: "/work/apartment-finder/summary.png", alt: "The evening summary: five apartments on one line each", frame: "phone", ready: true },
+    ],
+    cardImage: { src: "/work/apartment-finder/card.png", alt: "An apartment on the map, marked as quiet" },
+  },
+  {
     slug: "spaceship-simulator-jarvis",
     title: "Spaceship Simulator — Jarvis",
     kicker: "Multi-agent simulation",

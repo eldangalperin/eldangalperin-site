@@ -57,6 +57,20 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
     tagline:
       "מצלמים קבלה או מקבלים אותה במייל, ובסוף החודש יש חבילה מסודרת לרואה החשבון.",
   },
+  "shopping-agent": {
+    title: "סוכן קניות",
+    kicker: "מוצא בגדים במידה ובסגנון שלי",
+    role: "בנייה עצמאית",
+    tagline:
+      "מספרים לו מה מחפשים, והוא חוזר עם עגלה מוצעת: מחיר, מידה, קישור, ולמה כל פריט מתאים.",
+  },
+  "apartment-finder": {
+    title: "מחפש הדירות",
+    kicker: "דירות להשכרה, עם הרעש שמסביב",
+    role: "בנייה עצמאית",
+    tagline:
+      "מראה כל דירה על מפה, עם הרעש והבנייה שסביבה, ושולח הודעה כשעולה דירה שמתאימה.",
+  },
   "spaceship-simulator-jarvis": {
     title: "סימולטור חללית",
     kicker: "סימולציה מרובת‑סוכנים",
@@ -88,6 +102,13 @@ export const HE_ALT: Record<string, string> = {
   "/work/bookkeeping-agent/overview.png": "סקירה חודשית: מצב המע\"מ, הכנסות מול הוצאות ומה חסר לסגירת החודש",
   "/work/bookkeeping-agent/documents.png": "רשימת המסמכים, עם ספק, סכום וקטגוריה",
   "/work/bookkeeping-agent/packages.png": "החבילות החודשיות לרואה החשבון",
+  "/work/shopping-agent/cart.png": "בקשה לבגדי קיץ, והעגלה המוצעת עם מחירים, מידות ונימוקים",
+  "/work/shopping-agent/label.png": "צילום של תווית ג'ינס, והסוכן שומר את המידה והגזרה",
+  "/work/shopping-agent/price.png": "התראה על ירידת מחיר, ואחריה שאלה איך הפריט עלה",
+  "/work/apartment-finder/map.png": "המפה: דירות לפי מחיר, ואזורי הרעש שסביבן",
+  "/work/apartment-finder/alert.png": "התראות על שתי דירות: מחיר, רעש, התאמה ומה טוב בהן",
+  "/work/apartment-finder/summary.png": "הסיכום של הערב: חמש דירות, שורה לכל אחת",
+  "/work/apartment-finder/card.png": "דירה על המפה, מסומנת כשקטה",
   "/work/bookkeeping-agent/card.png": "סקירה חודשית של הכנסות, הוצאות ומע\"מ",
 };
 
@@ -101,12 +122,10 @@ export const MORE_ROWS: Record<Locale, { name: string; desc: string }[]> = {
   en: [
     { name: "Meeting pipeline", desc: "Turns a meeting recording into a Hebrew brief that waits for my review." },
     { name: "mind", desc: "Memory for Claude Code: logs each session and brings the relevant notes into the next." },
-    { name: "Shopping agent", desc: "Learns taste and sizes and suggests a cart with links. It never buys." },
   ],
   he: [
     { name: "צינור פגישות", desc: "הופך הקלטה של פגישה לסיכום בעברית שמחכה לבדיקה שלי." },
     { name: "mind", desc: "זיכרון ל-Claude Code: שומר כל שיחה, ומביא את מה שרלוונטי לשיחה הבאה." },
-    { name: "סוכן קניות", desc: "לומד טעם ומידות ומציע עגלה עם קישורים. את הקנייה עושים לבד." },
   ],
 };
 
@@ -350,6 +369,28 @@ export const HE_CASE: Record<
       "חבילה חודשית עם המסמכים וקובץ אקסל.",
     ],
     impact: ["פעיל אצלי מאז יולי 2026. לא מפיק חשבוניות."],
+  },
+  "shopping-agent": {
+    problem:
+      "קניית בגדים באינטרנט היא בעיקר חיפוש: באיזו חנות, באיזו מידה, והאם זה הולך עם מה שכבר יש בארון.",
+    build: [
+      "שיחת היכרות על סגנון, צבעים ומידות, וקריאה של תוויות בגדים מצילום.",
+      "עגלה מוצעת עם נימוק לכל פריט. המחירים נלקחים רק מדף המוצר, ומה שלא אומת מסומן.",
+      "בחירה שבועית של עד שלושה פריטים, והתראה כשיורד המחיר של משהו שאהבתי.",
+      "הסוכן לא קונה. הוא פותח דפים וקורא אותם, ואת הקנייה אני עושה בעצמי.",
+    ],
+    impact: ["פעיל אצלי מאז דצמבר 2026. כלי אישי, לא שירות פתוח לקהל."],
+  },
+  "apartment-finder": {
+    problem:
+      "מודעה לא מספרת שיש אתר בנייה ממול או כביש ראשי מתחת לחלון. ודירות טובות נעלמות מהר.",
+    build: [
+      "מפה של כבישים, בתי ספר, אתרי בנייה והיתרים, עם ציון רעש לכל דירה. הציון הוא הערכה לפי מרחק, לא מדידה.",
+      "השוואה של המחיר המבוקש לדירות דומות באזור.",
+      "הודעה מיידית על התאמה גבוהה, וסיכום אחד בערב לכל השאר.",
+      "לימוד של מה שאני אוהב, מהדירוגים שלי וממה שאני כותב לבוט.",
+    ],
+    impact: ["נבנה לחיפוש הדירה שלי בסתיו 2026. כלי אישי, לא שירות פתוח לקהל."],
   },
   "spaceship-simulator-jarvis": {
     problem:
