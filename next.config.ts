@@ -15,8 +15,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Case study removed 2026-12; old links land on the home page.
+      // Case studies removed 2026-12; old links land on the home page.
       { source: "/work/whatsapp-assistant", destination: "/", permanent: false },
+      { source: "/work/spaceship-simulator-jarvis", destination: "/", permanent: false },
+      { source: "/he/work/spaceship-simulator-jarvis", destination: "/he", permanent: false },
       // Arriving at the home page only: whoever picked Hebrew (on this site or the old one), or
       // has it first in the browser, gets /he. Picking English always wins.
       { source: "/", has: [{ type: "cookie", key: "lang_choice", value: "he" }], missing: [fromThisSite], destination: "/he", permanent: false },

@@ -338,39 +338,6 @@ export const projects: Project[] = [
     ],
     cardImage: { src: "/work/apartment-finder/card.png", alt: "An apartment on the map, marked as quiet" },
   },
-  {
-    slug: "spaceship-simulator-jarvis",
-    title: "Spaceship Simulator — Jarvis",
-    kicker: "Multi-agent simulation",
-    tagline:
-      "A multi-agent spaceship-operations simulator: an orchestrator and ship-AI agents coordinating through a clean adapter protocol.",
-    year: "2026",
-    role: "Solo build",
-    showRole: true,
-    group: "more",
-    terminal: [
-      "$ uv run bot-bench",
-      "✓ merlin orchestrator online",
-      "✓ ship-ai agents ×2 spawned",
-      "→ adapters: mock layer (contract-tested)",
-      "→ agents negotiating ship ops…",
-      "# fastapi operator dashboard @ :8000",
-    ],
-    stack: ["Python", "FastAPI", "Multi-agent", "TDD · contract tests", "uv"],
-    published: true,
-    problem:
-      "How do multiple autonomous agents coordinate to run a complex system — without coupling them to real hardware? This simulator is the testbed.",
-    build: [
-      "Three long-running agent processes — a Merlin orchestrator plus two ship-AI agents — communicating through adapter protocols.",
-      "A full mock-adapter layer with shared contract tests, so real adapters can swap in later without touching agent logic.",
-      "A FastAPI operator dashboard and a bot-bench runner for exercising the whole system.",
-    ],
-    impact: [
-      "A clean, test-first architecture for multi-agent coordination.",
-      "Adapter + contract-test design keeps agents swappable and verifiable.",
-    ],
-    screenshots: [],
-  },
 ];
 
 export const publishedProjects = projects.filter((p) => p.published);

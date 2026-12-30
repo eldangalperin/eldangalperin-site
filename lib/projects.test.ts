@@ -14,6 +14,8 @@ describe("published copy", () => {
     "hundreds of member",
     "מאות שאלות",
     "whatsapp-assistant",
+    "spaceship",
+    "חללית", // only ever ran against mock parts
     "אפליקציית בריאות",
     "running the business",
     "הלשכה וכתיבת התוכן מופעלות", // only some of Dani's tasks are on
@@ -46,7 +48,7 @@ describe("home page groups", () => {
   it("sorts every project into a group", () => {
     expect(slugs("client")).toEqual(["stayyoung", "stayyoung-platform"]);
     expect(slugs("own")).toEqual(["dani", "bookkeeping-agent", "shopping-agent", "apartment-finder"]);
-    expect(slugs("more")).toEqual(["spaceship-simulator-jarvis"]);
+    expect(slugs("more")).toEqual([]);
   });
 
   it("lists the small tools in both languages, in the same order", () => {
