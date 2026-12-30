@@ -1,0 +1,3 @@
+/* One color per kind of noise, the same ones as in the tool's own map. */
+.noise-map { --roads: #e0702c; --building: #d23c2c; --schools: #8a5cc7; --shops: #c8467a; }
+:root[data-theme="dark"] .noise-map { --roads: #f08a4b; --building: #ef5a4a; --schools: #a883e0; --shops: #e06a98; }

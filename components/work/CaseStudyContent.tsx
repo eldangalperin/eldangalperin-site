@@ -41,14 +41,17 @@ export function CaseStudyContent({
   const demoLabel = <p className="mt-2 text-center text-sm text-muted">{t.demoData}</p>;
   const demoNote = project.demoData ? demoLabel : null;
 
-  // Two phones fill the row as a pair; more go three across.
-  const phoneGallery = isPhone || galleryShots.every((s) => s.frame === "phone");
-  const galleryCols = !phoneGallery ? "grid-cols-1" : galleryShots.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3";
+  // Two phones fill the row as a pair; more go three across. A wide shot among
+  // phones takes a row of its own.
+  const phones = galleryShots.filter((s) => s.frame === "phone").length;
+  const mixed = !isPhone && phones > 0 && phones < galleryShots.length;
+  const phoneGallery = isPhone || phones === galleryShots.length;
+  const galleryCols = mixed || (phoneGallery && galleryShots.length === 2) ? "grid-cols-2" : phoneGallery ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1";
   const gallery =
     galleryShots.length > 0 ? (
       <div className={`mt-6 grid gap-3 ${galleryCols}`}>
         {galleryShots.map((s) => (
-          <div key={s.src} className="frame overflow-hidden p-1.5">
+          <div key={s.src} className={`frame overflow-hidden p-1.5 ${mixed && s.frame !== "phone" ? "col-span-2" : ""}`}>
             <Shot shot={s} loading="lazy" />
             {s.demoData && demoLabel}
           </div>

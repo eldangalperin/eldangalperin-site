@@ -1,4 +1,5 @@
 import type { Project } from "@/lib/projects";
+import type { Layer, Level } from "@/lib/noise-map";
 import { site } from "@/lib/site";
 
 /**
@@ -163,6 +164,21 @@ export type Dict = {
     hint: string;
     sources: Record<"calls" | "meetings" | "agents" | "files" | "repos", { label: string; text: string }>;
   };
+  noiseMap: {
+    alt: string;
+    hint: string;
+    layersLabel: string;
+    layers: Record<Layer, string>;
+    levels: Record<Level, string>;
+    /** "4 of 11", next to the green the quiet ones are drawn in. */
+    quietCount: (quiet: number, all: number) => string;
+    pin: (name: string, score: number, level: string) => string;
+    facts: (flat: { rooms: number; sqm: number; floor: number }) => string;
+    score: (score: number, level: string) => string;
+    metres: (n: number) => string;
+    nothingNear: string;
+    allOff: string;
+  };
   caseStudy: {
     back: string;
     problem: string;
@@ -236,6 +252,20 @@ export const DICT: Record<Locale, Dict> = {
         repos: { label: "Code", text: "The status of my projects updates by itself, from the code. The only source that doesn’t wait for approval." },
       },
     },
+    noiseMap: {
+      alt: "Map of an invented neighbourhood: main roads, building sites, a school and shops, each with the area its noise reaches, and a noise score on every apartment.",
+      hint: "Press an apartment to see what’s noisy around it. Switch a kind of noise off, and the scores change.",
+      layersLabel: "What counts as noise",
+      layers: { roads: "Main roads", building: "Building sites", schools: "Schools", shops: "Shops" },
+      levels: { quiet: "quiet", low: "low", medium: "medium", high: "high" },
+      quietCount: (quiet, all) => `In green: ${quiet} quiet apartments out of ${all}`,
+      pin: (name, score, level) => `${name}, noise ${score}, ${level}`,
+      facts: (f) => `${f.rooms} rooms · ${f.sqm} m² · floor ${f.floor}`,
+      score: (score, level) => `Noise ${score}, ${level}`,
+      metres: (n) => `${n} m away`,
+      nothingNear: "No source of noise close enough to count.",
+      allOff: "The noise near this apartment is switched off.",
+    },
     caseStudy: {
       back: "back to work",
       problem: "The problem",
@@ -308,6 +338,20 @@ export const DICT: Record<Locale, Dict> = {
         files: { label: "קבצים והודעות", text: "מסמכים והודעות שאני מעביר, ומה שדני מוצא בוואטסאפ ובמייל. רק באישור שלי." },
         repos: { label: "קוד", text: "מצב הפרויקטים מתעדכן לבד, מתוך הקוד. המקור היחיד שלא מחכה לאישור." },
       },
+    },
+    noiseMap: {
+      alt: "מפה של שכונה מומצאת: כבישים ראשיים, אתרי בנייה, בית ספר וחנויות, לכל אחד האזור שהרעש שלו מגיע אליו, ועל כל דירה ציון רעש.",
+      hint: "לחצו על דירה כדי לראות מה מרעיש סביבה. כבו סוג של רעש, והציונים ישתנו.",
+      layersLabel: "מה נחשב רעש",
+      layers: { roads: "כבישים ראשיים", building: "אתרי בנייה", schools: "בתי ספר וגנים", shops: "מסחר" },
+      levels: { quiet: "שקט", low: "נמוך", medium: "בינוני", high: "גבוה" },
+      quietCount: (quiet, all) => `בירוק: ${quiet} דירות שקטות מתוך ${all}`,
+      pin: (name, score, level) => `${name}, רעש ${score}, ${level}`,
+      facts: (f) => `${f.rooms} חדרים · ${f.sqm} מ״ר · קומה ${f.floor}`,
+      score: (score, level) => `רעש ${score}, ${level}`,
+      metres: (n) => `${n} מטר`,
+      nothingNear: "אין מקור רעש קרוב מספיק כדי להיספר.",
+      allOff: "מקורות הרעש שליד הדירה הזו כבויים.",
     },
     caseStudy: {
       back: "חזרה לעבודות",

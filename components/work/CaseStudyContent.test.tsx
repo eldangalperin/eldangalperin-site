@@ -33,9 +33,18 @@ it("marks only the screenshot that shows invented data", () => {
   expect(html).toMatch(/recovery\.png"[^>]*><\/picture><p[^>]*>נתוני הדגמה/);
 });
 
-it("shows phone shots side by side under a wide hero", () => {
+it("opens the apartment finder with its map, and shows the tool's own screens below it", () => {
   const html = page("apartment-finder");
-  expect(html).toMatch(/grid-cols-2"><div[^>]*>.*alert\.png/);
+  const at = (text: string) => html.indexOf(text);
+  expect(at("streets-light.svg")).toBeGreaterThan(-1);
+  expect(at("streets-light.svg")).toBeLessThan(at("<h2"));
+  for (const name of ["map", "alert", "summary"]) expect(at(`/work/apartment-finder/${name}.png`)).toBeGreaterThan(at("<h2"));
+});
+
+it("gives a wide shot the full row, and puts the phones below it side by side", () => {
+  const html = page("apartment-finder");
+  expect(html).toMatch(/grid-cols-2"><div class="[^"]*col-span-2[^"]*"><picture>.*?\/map\.png/);
+  expect(html).toMatch(/<div class="(?![^"]*col-span)[^"]*"><picture><img src="\/work\/apartment-finder\/alert\.png/);
   expect(page("bookkeeping-agent")).toContain("grid-cols-1");
 });
 
