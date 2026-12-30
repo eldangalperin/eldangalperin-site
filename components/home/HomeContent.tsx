@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { publishedProjects, type Project } from "@/lib/projects";
 import { DICT, MORE_ROWS } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -21,17 +20,11 @@ const ROW_DESC = "text-[13px] leading-relaxed text-muted";
 export function HomeContent() {
   const { locale } = useLocale();
   const t = DICT[locale].home;
-  const shouldReduce = useReducedMotion();
 
   return (
     <div className="mx-auto w-full max-w-[600px] px-4 pb-24">
       {/* Intro — the "who I am + what I can do", in plain prose. */}
-      <motion.section
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: shouldReduce ? 0 : 0.5, ease: "easeOut" }}
-        className="mt-8 flex flex-col gap-2 text-[15px] leading-relaxed text-foreground"
-      >
+      <section className="mt-8 flex flex-col gap-2 text-[15px] leading-relaxed text-foreground">
         <h1 className="font-normal">{t.greeting}</h1>
         <p>
           {t.intro2pre}
@@ -47,28 +40,14 @@ export function HomeContent() {
           <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="link-sweep">{t.ctaLinkedin}</a>
           {t.ctaPost}
         </p>
-      </motion.section>
+      </section>
 
       {/* Client work, then own agents, as cards. The first group is #work. */}
       {CARD_GROUPS.map((group, g) => (
         <section key={group} id={g === 0 ? "work" : group} className="mt-10 scroll-mt-20">
           <h2 className="text-[15px] font-normal text-muted">{t.groups[group]}</h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {inGroup(group).map((p, i) => (
-              <motion.div
-                key={p.slug}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: shouldReduce ? 0 : 0.45,
-                  delay: shouldReduce ? 0 : i * 0.06,
-                  ease: "easeOut",
-                }}
-              >
-                <ProjectCard project={p} />
-              </motion.div>
-            ))}
+            {inGroup(group).map((p) => <ProjectCard key={p.slug} project={p} />)}
           </div>
         </section>
       ))}
@@ -105,8 +84,8 @@ export function HomeContent() {
         <p className="mt-1 text-[15px] text-foreground">{t.elsewhereSub}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <EmailReveal />
-          <span className="text-dim">·</span>
-          <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent">LinkedIn</a>
+          <span aria-hidden className="text-dim">·</span>
+          <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent">LinkedIn</a>
         </div>
       </section>
     </div>

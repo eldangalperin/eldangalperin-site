@@ -1,12 +1,6 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-
 /** A synthetic terminal motif for projects with no UI to screenshot (bots, agents,
  *  backends). It's a designed illustration — not a real
- *  session capture — so it shows the shape of the system without any real data.
- *  Lines fade in top-to-bottom on mount; motion is disabled under
- *  reduced-motion, where every line simply renders. */
+ *  session capture — so it shows the shape of the system without any real data. */
 // Colours are fixed for the dark terminal ground (not the site's light-theme
 // tokens, which would be near-invisible here).
 function lineColor(line: string): string {
@@ -14,13 +8,11 @@ function lineColor(line: string): string {
   if (c === "$") return "text-zinc-100";        // command
   if (c === "✓") return "text-emerald-400";     // success
   if (c === "→") return "text-sky-300";         // event
-  if (c === "#") return "text-zinc-500";        // comment
+  if (c === "#") return "text-zinc-400";        // comment
   return "text-zinc-300";
 }
 
 export function TerminalMotif({ lines, label }: { lines: string[]; label: string }) {
-  const shouldReduce = useReducedMotion();
-
   return (
     <div
       dir="ltr"
@@ -36,16 +28,9 @@ export function TerminalMotif({ lines, label }: { lines: string[]; label: string
       </div>
       <div className="px-4 py-4 font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
         {lines.map((line, i) => (
-          <motion.div
-            key={i}
-            initial={shouldReduce ? false : { opacity: 0, y: 4 }}
-            whileInView={shouldReduce ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: shouldReduce ? 0 : 0.12 + i * 0.14, ease: "easeOut" }}
-            className={`whitespace-pre-wrap break-words ${lineColor(line)}`}
-          >
+          <div key={i} className={`whitespace-pre-wrap break-words ${lineColor(line)}`}>
             {line}
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
