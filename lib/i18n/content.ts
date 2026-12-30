@@ -50,6 +50,13 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
     tagline:
       "סוכן שמרכז את ההחלטות, הלידים והתוכן של העסק שלי, ומבקש אישור לפני שהוא כותב או מפרסם.",
   },
+  brain: {
+    title: "המוח",
+    kicker: "הזיכרון של העסק שלי, ב-Obsidian",
+    role: "בנייה עצמאית",
+    tagline:
+      "שיחות, החלטות ופרויקטים במקום אחד, שגם אני וגם הסוכנים שלי קוראים ממנו.",
+  },
   "bookkeeping-agent": {
     title: "סוכן הנהלת חשבונות",
     kicker: "מקבלה בטלגרם לחבילה לרואה החשבון",
@@ -92,7 +99,11 @@ export const HE_ALT: Record<string, string> = {
   "/work/dani/home.png": "מסך הבית של דני: מה מחכה היום",
   "/work/dani/decision.png": "מסך אישור: הפוסט המלא, לפני שמאשרים לפרסם",
   "/work/dani/tasks.png": "המשימות המתוזמנות של דני, עם הפעלה וכיבוי לכל אחת",
-  "/work/bookkeeping-agent/overview.png": "סקירה חודשית: מצב המע\"מ, הכנסות מול הוצאות ומה חסר לסגירת החודש",
+  "/work/brain/graph.png": "מפת הפתקים ב-Obsidian: מאות נקודות בצבע לפי תיקייה, והקישורים ביניהן",
+  "/work/brain/proposal.png": "הצעה אחרי שיחה: שני שינויים בפתקים, לכל אחד מה סוכם ותיבה לאישור",
+  "/work/brain/note.png": "פתק של לקוח: מה סוכם, מה פתוח וקישורים לפתקים קשורים",
+  "/work/brain/card.png": "חלק ממפת הפתקים: נקודות צבעוניות והקישורים ביניהן",
+  "/work/bookkeeping-agent/overview.png": "סקירה חודשית: מצב המע״מ, הכנסות מול הוצאות ומה חסר לסגירת החודש",
   "/work/bookkeeping-agent/documents.png": "רשימת המסמכים, עם ספק, סכום וקטגוריה",
   "/work/bookkeeping-agent/packages.png": "החבילות החודשיות לרואה החשבון",
   "/work/shopping-agent/cart.png": "בקשה לבגדי קיץ, והעגלה המוצעת עם מחירים, מידות ונימוקים",
@@ -102,7 +113,7 @@ export const HE_ALT: Record<string, string> = {
   "/work/apartment-finder/alert.png": "התראות על שתי דירות: מחיר, רעש, התאמה ומה טוב בהן",
   "/work/apartment-finder/summary.png": "הסיכום של הערב: חמש דירות, שורה לכל אחת",
   "/work/apartment-finder/card.png": "דירה על המפה, מסומנת כשקטה",
-  "/work/bookkeeping-agent/card.png": "סקירה חודשית של הכנסות, הוצאות ומע\"מ",
+  "/work/bookkeeping-agent/card.png": "סקירה חודשית של הכנסות, הוצאות ומע״מ",
 };
 
 /** The image description in the page's language; English when Hebrew is missing. */
@@ -113,11 +124,11 @@ export function altFor(locale: Locale, src: string, en: string): string {
 /** Small tools with no page of their own: plain rows in the "more" group. */
 export const MORE_ROWS: Record<Locale, { name: string; desc: string }[]> = {
   en: [
-    { name: "Meeting pipeline", desc: "Turns a meeting recording into a Hebrew brief that waits for my review." },
+    { name: "Meeting pipeline", desc: "Turns a meeting into a Hebrew brief that waits for my review." },
     { name: "mind", desc: "Memory for Claude Code: logs each session and brings the relevant notes into the next." },
   ],
   he: [
-    { name: "צינור פגישות", desc: "הופך הקלטה של פגישה לסיכום בעברית שמחכה לבדיקה שלי." },
+    { name: "צינור פגישות", desc: "הופך פגישה לסיכום בעברית שמחכה לבדיקה שלי." },
     { name: "mind", desc: "זיכרון ל-Claude Code: שומר כל שיחה, ומביא את מה שרלוונטי לשיחה הבאה." },
   ],
 };
@@ -143,6 +154,12 @@ export type Dict = {
     systemOverview: string;
   };
   notFound: { title: string; body: string; back: string };
+  /** The drawing on the brain's page: what each source is, and how it gets in. */
+  brainFigure: {
+    alt: string;
+    hint: string;
+    sources: Record<"calls" | "meetings" | "agents" | "files" | "repos", { label: string; text: string }>;
+  };
   caseStudy: {
     back: string;
     problem: string;
@@ -178,7 +195,7 @@ export const DICT: Record<Locale, Dict> = {
   en: {
     toggleLabel: "עברית",
     home: {
-      greeting: "Hi, I'm Eldan. I build products and AI tools, from the first idea to people using them.",
+      greeting: "Hi, I’m Eldan. I build products and AI tools, from the first idea to people using them.",
       intro2pre: "My biggest work so far is ",
       intro2sy: "StayYoung",
       intro2mid: ", a wellness app with an AI coach, and ",
@@ -207,6 +224,17 @@ export const DICT: Record<Locale, Dict> = {
       body: "That page doesn’t exist (or moved). Let’s get you back.",
       back: "Back home",
     },
+    brainFigure: {
+      alt: "Five sources on a desk: a laptop on a call, a phone, a terminal, a tray of papers and a stack of disks. Cards from four of them pass under a stamp on their way to a filing cabinet. The disks have a track of their own, with no stamp.",
+      hint: "Press a source to see how it gets in.",
+      sources: {
+        calls: { label: "Computer calls", text: "Minutes after I hang up there’s a summary, and a proposal of what to update. Nothing is saved until I approve it." },
+        meetings: { label: "Phone and meetings", text: "A phone call or a meeting in person leaves a summary too, and the same proposal to approve." },
+        agents: { label: "Claude and Codex", text: "What we learned or decided while working is saved when I ask for it." },
+        files: { label: "Files and messages", text: "Documents and messages I pass on, and ones Dani finds on WhatsApp and in email. Only with my approval." },
+        repos: { label: "Code", text: "The status of my projects updates by itself, from the code. The only source that doesn’t wait for approval." },
+      },
+    },
     caseStudy: {
       back: "back to work",
       problem: "The problem",
@@ -218,10 +246,10 @@ export const DICT: Record<Locale, Dict> = {
       nextProject: "next project",
     },
     chat: {
-      greeting: "Hi! I'm Eldan's AI assistant. Ask me about his work, skills, or availability.",
+      greeting: "Hi! I’m Eldan’s AI assistant. Ask me about his work, skills, or availability.",
       suggestions: [
         "Can Eldan help with my AI product?",
-        "What's he like to work with?",
+        "What’s he like to work with?",
         "Is he available for freelance?",
       ],
       headerTitle: "Ask about Eldan",
@@ -232,7 +260,7 @@ export const DICT: Record<Locale, Dict> = {
       send: "Send to Eldan",
       sending: "Sending…",
       cancel: "Cancel",
-      errorSend: "Couldn't send — try the contact section on the site.",
+      errorSend: "Couldn’t send — try the contact section on the site.",
       offline: "Reach Eldan directly via the contact section on the site.",
       sent: "Got it — Eldan will be in touch.",
       openAria: "Open AI assistant",
@@ -270,6 +298,17 @@ export const DICT: Record<Locale, Dict> = {
       title: "הדף לא נמצא",
       body: "הדף הזה לא קיים (או שעבר למקום אחר). בואו נחזיר אתכם הביתה.",
       back: "חזרה לדף הבית",
+    },
+    brainFigure: {
+      alt: "חמישה מקורות על שולחן: מחשב נייד בשיחה, טלפון, מסוף, מגש ניירות וערימת דיסקים. כרטיסים מארבעה מהם עוברים מתחת לחותמת בדרך לארון מגירות. לדיסקים יש מסלול משלהם, בלי חותמת.",
+      hint: "לחצו על מקור כדי לראות איך הוא נכנס.",
+      sources: {
+        calls: { label: "שיחות במחשב", text: "כמה דקות אחרי שניתקתי יש סיכום, והצעה מה לעדכן. שום דבר לא נשמר לפני שאישרתי." },
+        meetings: { label: "טלפון ופגישות", text: "גם שיחת טלפון או פגישה פנים אל פנים משאירה סיכום, ואותה הצעה שמחכה לאישור." },
+        agents: { label: "Claude ו-Codex", text: "מה שלמדנו או החלטנו תוך כדי עבודה נשמר כשאני מבקש." },
+        files: { label: "קבצים והודעות", text: "מסמכים והודעות שאני מעביר, ומה שדני מוצא בוואטסאפ ובמייל. רק באישור שלי." },
+        repos: { label: "קוד", text: "מצב הפרויקטים מתעדכן לבד, מתוך הקוד. המקור היחיד שלא מחכה לאישור." },
+      },
     },
     caseStudy: {
       back: "חזרה לעבודות",
@@ -330,7 +369,7 @@ export const HE_CASE: Record<
       "להריץ עסק מבוסס מנויים אומר לתמרן בין משפכים, תשלומים, גבייה חוזרת, פרסום, פיננסים ותמיכה — בדרך כלל על פני עשרות כלי SaaS מנותקים. הפלטפורמה הזו מאחדת את כל זה למקום אחד, בנויה בהתאמה אישית לאופן שבו העסק באמת עובד.",
     build: [
       "בניית מערכת החיובים על PayPlus: חיוב חודשי, ניסיונות נוספים כשתשלום נכשל, תזכורות במייל, ב‑SMS ובוואטסאפ, והתאמות מתוזמנות. גם המעבר מ‑WooCommerce.",
-      "בניית הדשבורד הפיננסי: תזרים, רווח והפסד, מע\"מ ותחזיות.",
+      "בניית הדשבורד הפיננסי: תזרים, רווח והפסד, מע״מ ותחזיות.",
       "פיתוח מנוע המשפכים עם הצוות: בונה שלבים ויזואלי, מדף ההרשמה ועד דף התודה, עם עריכה בעזרת AI.",
     ],
     impact: [
@@ -352,13 +391,24 @@ export const HE_CASE: Record<
       "בפיתוח פעיל. חלק ממשימות הלשכה והתוכן כבר מופעלות, כמו הכנה לשיחות, מעקב וכתיבת פוסטים. המכירות והפרסום הממומן בנויים, אבל עוד לא הופעלו.",
     ],
   },
+  brain: {
+    problem:
+      "מה שסוכם בשיחה נשאר בראש, ומה שהחלטתי עם סוכן אחד לא מגיע לסוכן הבא. כל שיחה חדשה עם AI מתחילה מאפס.",
+    build: [
+      "שיחה הופכת לסיכום, ואז להצעה: מה לשנות, באיזה פתק ולמה.",
+      "שום דבר משיחה לא נכתב בלי אישור שלי. רק מצב הפרויקטים מתעדכן לבד, מתוך הקוד.",
+      "יותר מ-400 פתקים מקושרים ב-Obsidian. המפה שלמטה היא המבנה האמיתי שלהם, בלי השמות.",
+      "Claude Code, Codex ודני קוראים מאותם פתקים, אז לא צריך להסביר הכול מחדש.",
+    ],
+    impact: ["בשימוש כל יום. כלי אישי, לא שירות פתוח לקהל."],
+  },
   "bookkeeping-agent": {
     problem:
       "קבלות מגיעות בנייר, במייל ומאתרים. בסוף החודש צריך למצוא את כולן, לסווג ולשלוח.",
     build: [
       "קליטה מצילום בטלגרם, מסריקת Gmail או מהעלאה ידנית.",
-      "קריאת המסמך עם Claude: ספק, סכום, מע\"מ וקטגוריה. מה שדורש בדיקה מחכה לאישור.",
-      "דשבורד בעברית: מצב המע\"מ, הכנסות מול הוצאות, ומה חסר לסגירת החודש.",
+      "קריאת המסמך עם Claude: ספק, סכום, מע״מ וקטגוריה. מה שדורש בדיקה מחכה לאישור.",
+      "דשבורד בעברית: מצב המע״מ, הכנסות מול הוצאות, ומה חסר לסגירת החודש.",
       "חבילה חודשית עם המסמכים וקובץ אקסל.",
     ],
     impact: ["פעיל אצלי מאז יולי 2026. לא מפיק חשבוניות."],

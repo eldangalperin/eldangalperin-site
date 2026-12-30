@@ -1,0 +1,34 @@
+/* The drawing's tones, by theme. */
+.brain-figure{--anatomy-paper:#fff;--anatomy-face:#fff;--anatomy-top:#fff;--anatomy-shade-0:#dededb;--anatomy-shade-1:#e8e8e5;--anatomy-shade-2:#f0f0ed;--anatomy-shade-3:#f7f7f5;--anatomy-lit-top:#fff;--anatomy-lit-shade:#f0f0ed;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.3;--anatomy-dot:#3a3a3e}
+:root[data-theme="dark"] .brain-figure{--anatomy-paper:#1a1a1a;--anatomy-face:#232323;--anatomy-top:#242424;--anatomy-shade-0:#131313;--anatomy-shade-1:#171717;--anatomy-shade-2:#1b1b1b;--anatomy-shade-3:#1f1f1f;--anatomy-lit-top:#303030;--anatomy-lit-shade:#262626;--anatomy-hi:#d4d4d4;--anatomy-mid:#7a7a7a;--anatomy-lo:#4c4c4c;--anatomy-faint:#343434;--anatomy-lit:#fff;--anatomy-halo:#050505;--anatomy-halo-opacity:.8;--anatomy-dot:#e6e6e6}
+.brain-figure path,.brain-figure circle{vector-effect:non-scaling-stroke}
+.brain-figure .iso-fill{fill:var(--anatomy-paper)}
+.brain-figure .iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.brain-figure .iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.brain-figure .iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.brain-figure .iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.brain-figure .iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.brain-figure .iso-top{fill:var(--anatomy-top)}
+.brain-figure .iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.brain-figure .iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.brain-figure .iso-halo{fill:var(--anatomy-halo);filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.brain-figure .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:.6px;stroke-linecap:round;stroke-linejoin:round}
+.brain-figure .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.brain-figure .iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.brain-figure .iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.brain-figure .iso-line[data-tone="lit"],.brain-figure .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.brain-figure .iso-dots circle{fill:var(--anatomy-dot);opacity:.32}
+.brain-figure .iso-dots[data-tone="hi"] circle{opacity:.85}
+.brain-figure .iso-dots[data-tone="mid"] circle{opacity:.45}
+.brain-figure .iso-dots[data-tone="lo"] circle{opacity:.22}
+
+/* At rest: the stamp is up, an approved card is under it, and nothing is picked. */
+.brain-figure [data-part="card"]{transform:translate(-42.43px,-12.51px)}
+.brain-figure [data-part="stamp"]{transform:translateY(-19.17px)}
+.brain-figure .bf-mark{fill:none;stroke:var(--accent);stroke-width:1.2px}
+.brain-figure .bf-pad{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:var(--accent);stroke-width:1.2px;opacity:0}
+.brain-figure[data-picked="calls"] [data-pad="calls"],
+.brain-figure[data-picked="meetings"] [data-pad="meetings"],
+.brain-figure[data-picked="agents"] [data-pad="agents"],
+.brain-figure[data-picked="files"] [data-pad="files"],
+.brain-figure[data-picked="repos"] [data-pad="repos"]{opacity:1}

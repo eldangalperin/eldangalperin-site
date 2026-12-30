@@ -35,6 +35,15 @@ describe("published copy", () => {
     expect(all).not.toContain(claim);
   });
 
+  // Eldan's choice (2026-12-30): a call leaves a summary; the site doesn't say how.
+  it("does not say how calls are captured", () => {
+    expect(all + JSON.stringify(HE_ALT)).not.toMatch(/\brecord(ed|ing|er)\b|transcri|whisper|הקלט|מוקלט|מקליט|תמלול|מתומלל/i);
+  });
+
+  it("uses real apostrophes and gershayim", () => {
+    expect(all + JSON.stringify(HE_ALT)).not.toMatch(/[a-z]'[a-z]|[א-ת]\\"[א-ת]/i);
+  });
+
   it.each(publishedProjects)("$slug has full Hebrew copy", (p) => {
     expect(HE_PROJECT[p.slug]).toBeDefined();
     expect(HE_CASE[p.slug].build).toHaveLength(p.build.length);
@@ -47,7 +56,7 @@ describe("home page groups", () => {
 
   it("sorts every project into a group", () => {
     expect(slugs("client")).toEqual(["stayyoung", "stayyoung-platform"]);
-    expect(slugs("own")).toEqual(["dani", "bookkeeping-agent", "shopping-agent", "apartment-finder"]);
+    expect(slugs("own")).toEqual(["dani", "brain", "bookkeeping-agent", "shopping-agent", "apartment-finder"]);
     expect(slugs("more")).toEqual([]);
   });
 
@@ -97,7 +106,7 @@ describe("images", () => {
   });
 
   // A wide window is unreadable at phone width.
-  const wide = ["bookkeeping-agent", "apartment-finder"].flatMap((slug) => getProject(slug)?.screenshots ?? []);
+  const wide = ["bookkeeping-agent", "apartment-finder", "brain"].flatMap((slug) => getProject(slug)?.screenshots ?? []);
   it.each(wide.filter((s) => s.frame === "browser"))("$src has a phone version", (s) => {
     expect(s.phoneSrc).toBeDefined();
     expect(existsSync(`public${s.phoneSrc}`)).toBe(true);

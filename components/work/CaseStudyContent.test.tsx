@@ -1,13 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
-import { getProject } from "@/lib/projects";
-import { CaseStudyContent } from "./CaseStudyContent";
+import { CaseStudyRoute } from "./CaseStudyRoute";
 
 const page = (slug: string) =>
   renderToStaticMarkup(
     <LocaleProvider locale="he">
-      <CaseStudyContent project={getProject(slug)!} nextProject={{ slug: "stayyoung", title: "StayYoung" }} />
+      <CaseStudyRoute locale="he" slug={slug} />
     </LocaleProvider>,
   );
 
@@ -18,7 +17,7 @@ it("serves the phone version of every wide shot on a small screen", () => {
   }
 });
 
-it.each(["bookkeeping-agent", "stayyoung", "stayyoung-platform", "apartment-finder"])("reserves space for all media on %s", (slug) => {
+it.each(["bookkeeping-agent", "stayyoung", "stayyoung-platform", "apartment-finder", "brain"])("reserves space for all media on %s", (slug) => {
   const media = page(slug).match(/<(img|video|source media)[^>]*>/g)!;
   expect(media.length).toBeGreaterThan(0);
   for (const tag of media) expect(tag).toMatch(/ width="\d+" height="\d+"/);
@@ -48,4 +47,18 @@ it("makes the project name larger than the section titles", () => {
 
 it("has no text under 14px, and none sized in pixels", () => {
   expect(page("stayyoung-platform")).not.toMatch(/text-xs|text-\[1\dpx\]/);
+});
+
+it("opens the brain with its drawing, and shows every screenshot below it", () => {
+  const html = page("brain");
+  const at = (text: string) => html.indexOf(text);
+  expect(at("figure-back-light.svg")).toBeGreaterThan(-1);
+  expect(at("figure-back-light.svg")).toBeLessThan(at("<h2"));
+  for (const name of ["graph", "proposal", "note"]) expect(at(`/work/brain/${name}.png`)).toBeGreaterThan(at("<h2"));
+});
+
+it("marks the invented notes, but not the map, which is real", () => {
+  const html = page("brain");
+  expect(html.match(/נתוני הדגמה/g)).toHaveLength(2);
+  expect(html).not.toMatch(/graph\.png"[^>]*><\/picture><p/);
 });

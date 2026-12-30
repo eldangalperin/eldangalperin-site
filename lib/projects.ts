@@ -209,7 +209,7 @@ export const projects: Project[] = [
     title: "Dani",
     kicker: "AI chief of staff",
     tagline:
-      "An agent that gathers my business's decisions, leads and content in one place, and asks before it writes or publishes.",
+      "An agent that gathers my business’s decisions, leads and content in one place, and asks before it writes or publishes.",
     year: "2026",
     role: "Solo build",
     showRole: true,
@@ -218,12 +218,12 @@ export const projects: Project[] = [
     stack: ["Python", "Claude Code", "SQLite", "Telegram", "PWA"],
     published: true,
     problem:
-      "Running a business alone scatters decisions across WhatsApp, notes and memory. I wanted one place that tells me what's waiting today and does nothing behind my back.",
+      "Running a business alone scatters decisions across WhatsApp, notes and memory. I wanted one place that tells me what’s waiting today and does nothing behind my back.",
     build: [
       "Hebrew chat in Telegram and in a mobile app, over the same data.",
       "Scheduled tasks that can each be switched on or off.",
       "An approval screen that shows exactly what will be published before I approve.",
-      "An isolation check before install, confirming the agent can't reach files outside its scope.",
+      "An isolation check before install, confirming the agent can’t reach files outside its scope.",
     ],
     impact: [
       "In active development. Some of the secretary and content tasks are switched on, such as call prep, follow-ups and post writing. Sales and paid ads are built but not switched on yet.",
@@ -231,18 +231,51 @@ export const projects: Project[] = [
     // Captured 2026-12-29 from Dani's local dev server with invented data. The
     // on/off states on the tasks screen match the real ones.
     screenshots: [
-      { src: "/work/dani/home.png", alt: "Dani's home screen: what's waiting today", frame: "phone", ready: true },
-      { src: "/work/dani/decision.png", alt: "Approval screen: the full post, before it's approved", frame: "phone", ready: true },
-      { src: "/work/dani/tasks.png", alt: "Dani's scheduled tasks, each with its own switch", frame: "phone", ready: true },
+      { src: "/work/dani/home.png", alt: "Dani’s home screen: what’s waiting today", frame: "phone", ready: true },
+      { src: "/work/dani/decision.png", alt: "Approval screen: the full post, before it’s approved", frame: "phone", ready: true },
+      { src: "/work/dani/tasks.png", alt: "Dani’s scheduled tasks, each with its own switch", frame: "phone", ready: true },
     ],
-    cardShots: [{ src: "/work/dani/home.png", alt: "Dani's home screen: what's waiting today" }],
+    cardShots: [{ src: "/work/dani/home.png", alt: "Dani’s home screen: what’s waiting today" }],
+  },
+  {
+    slug: "brain",
+    title: "The Brain",
+    kicker: "My business’s memory, in Obsidian",
+    tagline:
+      "Calls, decisions and projects in one place, which I read from and so do my agents.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    stack: ["Obsidian", "Markdown", "Claude Code", "Codex", "Python", "Git"],
+    published: true,
+    problem:
+      "What was agreed on a call stays in someone’s head, and what I decided with one agent never reaches the next. Every new chat with AI starts from zero.",
+    build: [
+      "A call becomes a summary, and then a proposal: what to change, in which note, and why.",
+      "Nothing from a call is written without my approval. Only the status of my projects updates by itself, from the code.",
+      "Over 400 linked notes in Obsidian. The map below is their real structure, with the names removed.",
+      "Claude Code, Codex and Dani read the same notes, so I don’t have to explain everything again.",
+    ],
+    impact: ["In use every day. A personal tool, not a public service."],
+    // Captured 2026-12-30. The map: Obsidian's graph of a copy that holds only
+    // the links between notes, no names or text. The two notes are invented.
+    screenshots: [
+      { src: "/work/brain/graph.png", phoneSrc: "/work/brain/graph-phone.png", alt: "The map of notes in Obsidian: hundreds of dots colored by folder, with the links between them", frame: "browser", ready: true },
+      { src: "/work/brain/proposal.png", phoneSrc: "/work/brain/proposal-phone.png", alt: "A proposal after a call: two changes to notes, each with what was agreed and a box to approve", frame: "browser", ready: true, demoData: true },
+      { src: "/work/brain/note.png", phoneSrc: "/work/brain/note-phone.png", alt: "A client note: what was agreed, what’s still open, and links to related notes", frame: "browser", ready: true, demoData: true },
+    ],
+    cardImage: {
+      src: "/work/brain/card.png",
+      alt: "Part of the map of notes: colored dots and the links between them",
+    },
   },
   {
     slug: "bookkeeping-agent",
     title: "Bookkeeping Agent",
     kicker: "From a receipt to an accountant-ready package",
     tagline:
-      "Snap a receipt or get it by email, and at month's end there's a tidy package for the accountant.",
+      "Snap a receipt or get it by email, and at month’s end there’s a tidy package for the accountant.",
     year: "2026",
     role: "Solo build",
     showRole: true,
@@ -251,18 +284,18 @@ export const projects: Project[] = [
     stack: ["TypeScript", "React", "Supabase", "PostgreSQL", "Edge Functions", "Claude API", "Telegram", "Gmail API"],
     published: true,
     problem:
-      "Receipts arrive on paper, by email and from websites. At month's end someone has to find, sort and send them all.",
+      "Receipts arrive on paper, by email and from websites. At month’s end someone has to find, sort and send them all.",
     build: [
       "Intake from a Telegram photo, a Gmail scan or a manual upload.",
       "Claude reads the vendor, amount, VAT and category. Anything that needs checking waits for approval.",
-      "A Hebrew dashboard: VAT status, income against expenses, and what's missing to close the month.",
+      "A Hebrew dashboard: VAT status, income against expenses, and what’s missing to close the month.",
       "A monthly package with the documents and an Excel file.",
     ],
-    impact: ["Running for my own business since July 2026. It doesn't issue invoices."],
+    impact: ["Running for my own business since July 2026. It doesn’t issue invoices."],
     // Captured 2026-12-29 from the dashboard running locally against a mock
     // server: every name and amount is invented.
     screenshots: [
-      { src: "/work/bookkeeping-agent/overview.png", phoneSrc: "/work/bookkeeping-agent/overview-phone.png", alt: "Monthly overview: VAT status, income against expenses, and what's missing", frame: "browser", ready: true },
+      { src: "/work/bookkeeping-agent/overview.png", phoneSrc: "/work/bookkeeping-agent/overview-phone.png", alt: "Monthly overview: VAT status, income against expenses, and what’s missing", frame: "browser", ready: true },
       { src: "/work/bookkeeping-agent/documents.png", phoneSrc: "/work/bookkeeping-agent/documents-phone.png", alt: "The document list, with vendor, amount and category", frame: "browser", ready: true },
       { src: "/work/bookkeeping-agent/packages.png", phoneSrc: "/work/bookkeeping-agent/packages-phone.png", alt: "The monthly packages for the accountant", frame: "browser", ready: true },
     ],
@@ -277,7 +310,7 @@ export const projects: Project[] = [
     title: "Shopping Agent",
     kicker: "Finds clothes in my size and taste",
     tagline:
-      "You tell it what you're after, and it comes back with a suggested cart: price, size, link, and why each item suits you.",
+      "You tell it what you’re after, and it comes back with a suggested cart: price, size, link, and why each item suits you.",
     year: "2026",
     role: "Solo build",
     showRole: true,
@@ -286,10 +319,10 @@ export const projects: Project[] = [
     stack: ["Python", "Claude Agent SDK", "Playwright", "SQLite", "Telegram"],
     published: true,
     problem:
-      "Buying clothes online is mostly searching: which shop, which size, and whether it goes with what's already in the closet.",
+      "Buying clothes online is mostly searching: which shop, which size, and whether it goes with what’s already in the closet.",
     build: [
       "A getting-to-know-you chat about style, colors and sizes, plus reading clothing labels from a photo.",
-      "A suggested cart with a reason for every item. Prices come only from the product page, and anything it couldn't verify is marked.",
+      "A suggested cart with a reason for every item. Prices come only from the product page, and anything it couldn’t verify is marked.",
       "A weekly pick of up to three items, and an alert when the price of something I liked drops.",
       "The agent never buys. It opens pages and reads them, and I do the buying.",
     ],
@@ -321,7 +354,7 @@ export const projects: Project[] = [
     stack: ["Python", "Claude", "Leaflet", "OpenStreetMap", "Telegram"],
     published: true,
     problem:
-      "A listing won't tell you there's a building site across the street or a main road under the window. And good apartments go fast.",
+      "A listing won’t tell you there’s a building site across the street or a main road under the window. And good apartments go fast.",
     build: [
       "A map of roads, schools, building sites and permits, with a noise score for every apartment. The score is an estimate based on distance, not a measurement.",
       "A check of the asking price against similar apartments in the area.",
@@ -333,7 +366,7 @@ export const projects: Project[] = [
     // invented neighbourhood and invented apartments.
     screenshots: [
       { src: "/work/apartment-finder/map.png", phoneSrc: "/work/apartment-finder/map-phone.png", alt: "The map: apartments by price, with noisy areas marked around them", frame: "browser", ready: true },
-      { src: "/work/apartment-finder/alert.png", alt: "Alerts for two apartments: price, noise, match and what's good about them", frame: "phone", ready: true },
+      { src: "/work/apartment-finder/alert.png", alt: "Alerts for two apartments: price, noise, match and what’s good about them", frame: "phone", ready: true },
       { src: "/work/apartment-finder/summary.png", alt: "The evening summary: five apartments on one line each", frame: "phone", ready: true },
     ],
     cardImage: { src: "/work/apartment-finder/card.png", alt: "An apartment on the map, marked as quiet" },

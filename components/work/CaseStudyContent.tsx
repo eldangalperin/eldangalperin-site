@@ -15,9 +15,12 @@ import { StoreBadge, isStoreLink } from "@/components/work/StoreBadges";
 export function CaseStudyContent({
   project,
   nextProject,
+  figure,
 }: {
   project: Project;
   nextProject: { slug: string; title: string };
+  /** A drawing that opens the page; the screenshots then all go to the gallery. */
+  figure?: React.ReactNode;
 }) {
   const { locale } = useLocale();
   const t = DICT[locale].caseStudy;
@@ -25,10 +28,10 @@ export function CaseStudyContent({
 
   const shots = project.screenshots.filter((s) => s.ready);
   const isPhone = (shots[0]?.frame ?? "browser") === "phone";
-  // The hero is the animated preview when present; otherwise the first
+  // The hero is the drawing or the animated preview when present; otherwise the first
   // screenshot; otherwise (no screenshots) the terminal motif. Whatever the
   // hero consumes is removed from the gallery so it never shows twice.
-  const heroShot = !project.preview && shots.length > 0 ? shots[0] : null;
+  const heroShot = !figure && !project.preview && shots.length > 0 ? shots[0] : null;
   const galleryShots = heroShot ? shots.slice(1) : shots;
   const heroFrameClass = isPhone ? "w-full max-w-[260px]" : "w-full";
 
@@ -68,8 +71,8 @@ export function CaseStudyContent({
       {project.showRole && <p className="mt-0.5 text-sm text-muted">{role}</p>}
       <p className="mt-2 text-base text-text-mid text-balance">{tagline}</p>
 
-      {/* Hero — animated preview / lead screenshot / terminal motif. */}
-      {project.preview ? (
+      {/* Hero — drawing / animated preview / lead screenshot / terminal motif. */}
+      {figure ?? (project.preview ? (
         <div className="mt-6 flex justify-center">
           <div className={`frame overflow-hidden p-1.5 ${heroFrameClass}`}>
             <PreviewVideo preview={project.preview} className="w-full rounded-md" />
@@ -85,7 +88,7 @@ export function CaseStudyContent({
         <div className="mt-6">
           <TerminalMotif lines={project.terminal} label={`${title}: ${DICT[locale].aria.systemOverview}`} />
         </div>
-      ) : null}
+      ) : null)}
       {demoNote}
 
       {(storeLinks.length > 0 || otherLinks.length > 0) && (
