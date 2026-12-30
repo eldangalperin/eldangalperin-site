@@ -19,7 +19,7 @@ export function LangToggle() {
         document.cookie = langChoiceCookie(other);
       }}
       aria-label={DICT[locale].aria.switchLang}
-      className="relative inline-flex h-7 min-w-11 items-center justify-center rounded-md px-2 font-mono text-xs text-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground active:scale-95"
+      className="relative inline-flex h-7 min-w-11 items-center justify-center rounded-md px-2 font-mono text-sm text-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground active:scale-95"
     >
       <span lang={other}>{DICT[locale].toggleLabel}</span>
     </a>

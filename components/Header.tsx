@@ -18,7 +18,7 @@ export function Header() {
       <div className="flex items-start justify-between">
         <div>
           <Link href={localePath(locale, "/")} className="hit text-lg text-foreground">{name}</Link>
-          <p className="mt-0.5 text-[15px] text-muted">{role}</p>
+          <p className="mt-0.5 text-base text-muted">{role}</p>
         </div>
         <div className="flex items-center gap-2">
           <LangToggle />

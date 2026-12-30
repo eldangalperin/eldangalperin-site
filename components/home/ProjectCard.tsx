@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Link href={localePath(locale, `/work/${project.slug}`)} className="group block">
-      <div className="flex h-48 items-end justify-center overflow-hidden rounded-xl border border-card-border bg-card transition-colors duration-300 group-hover:border-accent/50">
+      <div className="flex h-48 items-end justify-center overflow-hidden rounded-xl border border-card-border bg-card transition-colors duration-200 group-hover:border-accent/50">
         {cardShots?.length ? (
           <PhoneCarousel shots={cardShots} className="h-[90%] self-center" />
         ) : preview ? (
@@ -37,17 +37,17 @@ export function ProjectCard({ project }: { project: Project }) {
             src={shot.src}
             alt={altFor(locale, shot.src, shot.alt)}
             loading="lazy"
-            className={`${mediaClass} motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.04]`}
+            className={`${mediaClass} motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]`}
           />
         ) : (
-          <span dir="ltr" className="pb-6 font-mono text-xs text-faint">{title}</span>
+          <span dir="ltr" className="pb-6 font-mono text-sm text-faint">{title}</span>
         )}
       </div>
-      <p className="mt-2 px-0.5 text-[15px] font-medium text-foreground transition-colors group-hover:text-accent">
+      <p className="mt-2 px-0.5 text-base font-medium text-foreground transition-colors group-hover:text-accent">
         <bdi>{title}</bdi>
       </p>
       <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>
-      {(project.demoData || project.cardImage?.demoData) && <p className="mt-0.5 px-0.5 text-xs text-muted">{DICT[locale].caseStudy.demoData}</p>}
+      {(project.demoData || project.cardImage?.demoData) && <p className="mt-0.5 px-0.5 text-sm text-muted">{DICT[locale].caseStudy.demoData}</p>}
     </Link>
   );
 }

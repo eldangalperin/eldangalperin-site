@@ -35,7 +35,7 @@ export function CaseStudyContent({
   const storeLinks = (project.links ?? []).filter((l) => isStoreLink(l.href));
   const otherLinks = (project.links ?? []).filter((l) => !isStoreLink(l.href));
 
-  const demoLabel = <p className="mt-2 text-center text-xs text-muted">{t.demoData}</p>;
+  const demoLabel = <p className="mt-2 text-center text-sm text-muted">{t.demoData}</p>;
   const demoNote = project.demoData ? demoLabel : null;
 
   // Two phones fill the row as a pair; more go three across.
@@ -64,9 +64,9 @@ export function CaseStudyContent({
       <p className="mt-8 text-sm text-muted">
         {kicker} · <span dir="ltr">{project.year}</span>
       </p>
-      <h1 className="mt-1 text-lg text-foreground"><bdi>{title}</bdi></h1>
+      <h1 className="mt-1 text-2xl font-medium text-foreground"><bdi>{title}</bdi></h1>
       {project.showRole && <p className="mt-0.5 text-sm text-muted">{role}</p>}
-      <p className="mt-2 text-[15px] text-text-mid text-balance">{tagline}</p>
+      <p className="mt-2 text-base text-text-mid text-balance">{tagline}</p>
 
       {/* Hero — animated preview / lead screenshot / terminal motif. */}
       {project.preview ? (
@@ -94,7 +94,7 @@ export function CaseStudyContent({
             <StoreBadge key={l.href} href={l.href} />
           ))}
           {otherLinks.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-sweep text-sm">
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-link text-sm">
               {l.label}
             </a>
           ))}
@@ -102,10 +102,10 @@ export function CaseStudyContent({
       )}
 
       <Section title={t.problem}>
-        <p className="text-[15px] leading-relaxed text-text-mid">{problem}</p>
+        <p className="text-base leading-relaxed text-text-mid">{problem}</p>
       </Section>
       <Section title={t.built}>
-        <ul className="flex flex-col gap-2 text-[15px] leading-relaxed text-text-mid">
+        <ul className="flex flex-col gap-2 text-base leading-relaxed text-text-mid">
           {build.map((b, i) => (
             <li key={i}>{b}</li>
           ))}
@@ -118,7 +118,7 @@ export function CaseStudyContent({
       {gallery && demoNote}
 
       <Section title={project.group === "own" ? t.status : t.impact}>
-        <ul className="flex flex-col gap-2 text-[15px] leading-relaxed text-text-mid">
+        <ul className="flex flex-col gap-2 text-base leading-relaxed text-text-mid">
           {impact.map((b, i) => (
             <li key={i}>{b}</li>
           ))}
@@ -128,7 +128,7 @@ export function CaseStudyContent({
       <Section title={t.stack}>
         <div className="flex flex-wrap gap-2" dir="ltr">
           {project.stack.map((s) => (
-            <span key={s} className="rounded-full border border-border px-3 py-1 text-xs text-muted">
+            <span key={s} className="rounded-full border border-border px-3 py-1 text-sm text-muted">
               {s}
             </span>
           ))}
@@ -137,8 +137,8 @@ export function CaseStudyContent({
 
       <div className="mt-16 flex justify-end border-t border-border pt-4">
         <Link href={localePath(locale, `/work/${nextProject.slug}`)} className="hit group text-end">
-          <span className="block text-xs text-muted">{t.nextProject}</span>
-          <span className="text-[15px] text-foreground group-hover:text-accent">
+          <span className="block text-sm text-muted">{t.nextProject}</span>
+          <span className="text-base text-foreground group-hover:text-accent">
             <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
           </span>
         </Link>

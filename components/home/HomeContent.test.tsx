@@ -17,3 +17,8 @@ it("serves the terminal lines visible, before any script runs", () => {
   expect(html).toContain("$ run");
   expect(html).not.toContain("opacity:0");
 });
+
+it("has no text under 14px, and none sized in pixels", () => {
+  const html = renderToStaticMarkup(<LocaleProvider locale="he"><HomeContent /></LocaleProvider>);
+  expect(html).not.toMatch(/text-xs|text-\[1\dpx\]/);
+});

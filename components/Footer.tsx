@@ -13,7 +13,7 @@ export function Footer() {
 
   return (
     <footer className="mx-auto w-full max-w-[600px] px-4 pb-16">
-      <div className="flex flex-col gap-1 border-t border-border pt-4 text-[13px] text-muted sm:flex-row sm:justify-between">
+      <div className="flex flex-col gap-1 border-t border-border pt-4 text-sm text-muted sm:flex-row sm:justify-between">
         <span>{updated}</span>
         <span className="sm:text-end">© {BUILD_MONTH.slice(0, 4)} {name}</span>
       </div>

@@ -39,3 +39,13 @@ it("shows phone shots side by side under a wide hero", () => {
   expect(html).toMatch(/grid-cols-2"><div[^>]*>.*alert\.png/);
   expect(page("bookkeeping-agent")).toContain("grid-cols-1");
 });
+
+it("makes the project name larger than the section titles", () => {
+  const html = page("dani");
+  expect(html).toMatch(/<h1 class="[^"]*text-2xl/);
+  expect(html).toMatch(/<h2 class="[^"]*text-lg/);
+});
+
+it("has no text under 14px, and none sized in pixels", () => {
+  expect(page("stayyoung-platform")).not.toMatch(/text-xs|text-\[1\dpx\]/);
+});

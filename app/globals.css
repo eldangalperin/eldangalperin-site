@@ -110,25 +110,18 @@ body {
   }
 }
 
-/* Inline accent link: 1px underline sweeps in on hover. RTL-correct via
-   inset-inline-start. */
-.link-sweep {
+/* Link inside a sentence: a quiet underline that fills in on hover. A real
+   text underline, so it follows the link when it wraps to a second line. */
+.inline-link {
   color: var(--accent);
-  text-decoration: none;
-  position: relative;
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
 }
-.link-sweep::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: -1px;
-  height: 1px;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+@media (hover: hover) {
+  .inline-link:hover { text-decoration-color: var(--accent); }
 }
-.link-sweep:hover::after { width: 100%; }
-@media (prefers-reduced-motion: reduce) { .link-sweep::after { transition: none; } }
 
 /* Dashed media frame (case-study hero + spec cards). */
 .frame {

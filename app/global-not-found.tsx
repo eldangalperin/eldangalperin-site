@@ -26,9 +26,9 @@ function Message({ locale }: { locale: Locale }) {
   return (
     <section lang={locale} dir={DIR[locale]}>
       <h1 className="text-lg text-foreground">{t.title}</h1>
-      <p className="mt-3 text-[15px] text-text-mid">{t.body}</p>
-      <p className="mt-4 text-[15px]">
-        <a href={localePath(locale, "/")} className="link-sweep">{t.back}</a>
+      <p className="mt-3 text-base text-text-mid">{t.body}</p>
+      <p className="mt-4 text-base">
+        <a href={localePath(locale, "/")} className="inline-link">{t.back}</a>
       </p>
     </section>
   );

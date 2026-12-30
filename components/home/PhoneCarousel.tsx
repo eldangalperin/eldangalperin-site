@@ -1,30 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 
 type Shot = { src: string; alt: string };
 
 /** A floating phone that slides through a few app screens — the mobile-app
  *  answer to the wide card (a single phone would crop; this fits the phone whole
  *  and shows several screens, mirroring the platform card's dashboard slide).
- *  Auto-advances; under reduced-motion it holds the first screen and never
- *  cycles. `dir="ltr"` pins the slide maths regardless of page direction. */
+ *  Goes round once while in view and rests on the first screen; under
+ *  reduced-motion it never moves. `dir="ltr"` pins the slide maths regardless of page direction. */
 export function PhoneCarousel({ shots, className }: { shots: Shot[]; className?: string }) {
   const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.5 });
+  const [step, setStep] = useState(0);
   const n = shots.length;
+  const i = step % n;
 
   useEffect(() => {
-    if (reduce || n < 2) return;
-    const id = setInterval(() => setI((p) => (p + 1) % n), 2600);
-    return () => clearInterval(id);
-  }, [reduce, n]);
+    if (reduce || !inView || n < 2 || step === n) return;
+    const id = setTimeout(() => setStep(step + 1), 2600);
+    return () => clearTimeout(id);
+  }, [reduce, inView, n, step]);
 
   return (
-    <div dir="ltr" className={className}>
+    <div ref={ref} dir="ltr" className={className}>
       {/* phone frame: hairline dark bezel so the light app screens read as a device on the card */}
-      <div className="mx-auto h-full aspect-[1170/1992] rounded-[16px] bg-neutral-900 p-[4px] shadow-sm ring-1 ring-black/5">
+      <div className="mx-auto h-full aspect-[1170/1992] rounded-[16px] bg-neutral-900 p-[4px] dark:bg-zinc-600 shadow-sm ring-1 ring-black/5">
         <div className="relative h-full w-full overflow-hidden rounded-[12px] bg-white">
           <div
             className="flex h-full motion-safe:transition-transform motion-safe:duration-[650ms] motion-safe:ease-out"
