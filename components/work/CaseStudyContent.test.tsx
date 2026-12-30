@@ -14,8 +14,14 @@ const page = (slug: string) =>
 it("serves the phone version of every wide shot on a small screen", () => {
   const html = page("bookkeeping-agent");
   for (const name of ["overview", "documents", "packages"]) {
-    expect(html).toContain(`<source media="(max-width: 639px)" srcSet="/work/bookkeeping-agent/${name}-phone.png"/>`);
+    expect(html).toContain(`<source media="(max-width: 639px)" srcSet="/work/bookkeeping-agent/${name}-phone.png"`);
   }
+});
+
+it.each(["bookkeeping-agent", "stayyoung", "stayyoung-platform", "apartment-finder"])("reserves space for all media on %s", (slug) => {
+  const media = page(slug).match(/<(img|video|source media)[^>]*>/g)!;
+  expect(media.length).toBeGreaterThan(0);
+  for (const tag of media) expect(tag).toMatch(/ width="\d+" height="\d+"/);
 });
 
 it("adds no phone source to a shot that has none", () => {

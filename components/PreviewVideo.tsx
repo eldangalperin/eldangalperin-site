@@ -5,6 +5,7 @@ import { useReducedMotion } from "motion/react";
 import type { Project } from "@/lib/projects";
 import { altFor } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { sizeAttrs } from "@/lib/media-size";
 
 /** Muted, looping preview clip. No `autoPlay` attribute so SSR and first client
  *  render match (paused on the poster); we start playback on mount only when
@@ -32,6 +33,7 @@ export function PreviewVideo({
     <video
       ref={ref}
       poster={preview.poster}
+      {...sizeAttrs(preview.poster)}
       aria-label={altFor(locale, preview.poster, preview.alt)}
       loop
       muted

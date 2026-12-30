@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Project, Screenshot } from "@/lib/projects";
 import { altFor, DICT } from "@/lib/i18n/content";
+import { sizeAttrs } from "@/lib/media-size";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
 import { projectCopy } from "@/lib/i18n/project-copy";
@@ -55,7 +56,7 @@ export function CaseStudyContent({
   return (
     <article className="mx-auto w-full max-w-[600px] px-4 pb-24">
       <div className="flex items-center justify-between pt-8">
-        <Link href={localePath(locale, "/#work")} className="text-sm text-text-mid hover:text-accent">
+        <Link href={localePath(locale, "/#work")} className="hit text-sm text-text-mid hover:text-accent">
           <Arrow>←</Arrow> {t.back}
         </Link>
       </div>
@@ -135,7 +136,7 @@ export function CaseStudyContent({
       </Section>
 
       <div className="mt-16 flex justify-end border-t border-border pt-4">
-        <Link href={localePath(locale, `/work/${nextProject.slug}`)} className="group text-end">
+        <Link href={localePath(locale, `/work/${nextProject.slug}`)} className="hit group text-end">
           <span className="block text-xs text-muted">{t.nextProject}</span>
           <span className="text-[15px] text-foreground group-hover:text-accent">
             <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
@@ -151,8 +152,8 @@ function Shot({ shot, loading }: { shot: Screenshot; loading?: "lazy" }) {
   const { locale } = useLocale();
   return (
     <picture>
-      {shot.phoneSrc && <source media="(max-width: 639px)" srcSet={shot.phoneSrc} />}
-      <img src={shot.src} alt={altFor(locale, shot.src, shot.alt)} className="w-full rounded-md object-cover" loading={loading} />
+      {shot.phoneSrc && <source media="(max-width: 639px)" srcSet={shot.phoneSrc} {...sizeAttrs(shot.phoneSrc)} />}
+      <img src={shot.src} {...sizeAttrs(shot.src)} alt={altFor(locale, shot.src, shot.alt)} className="w-full rounded-md object-cover" loading={loading} />
     </picture>
   );
 }
