@@ -96,6 +96,20 @@ body {
   border-radius: 4px;
 }
 
+/* A tap area of at least 44 by 44 around a small control; its look is unchanged. */
+@utility hit {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* Inline accent link: 1px underline sweeps in on hover. RTL-correct via
    inset-inline-start. */
 .link-sweep {

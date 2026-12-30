@@ -17,10 +17,10 @@ export function Header() {
     <header className="mx-auto w-full max-w-[600px] px-4 pt-16 sm:pt-20">
       <div className="flex items-start justify-between">
         <div>
-          <Link href={localePath(locale, "/")} className="text-lg text-foreground">{name}</Link>
+          <Link href={localePath(locale, "/")} className="hit text-lg text-foreground">{name}</Link>
           <p className="mt-0.5 text-[15px] text-muted">{role}</p>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <LangToggle />
           <ThemeToggle />
         </div>
