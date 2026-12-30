@@ -117,7 +117,7 @@ export const HE_ALT: Record<string, string> = {
   "/work/apartment-finder/map.png": "המפה: דירות לפי מחיר, ואזורי הרעש שסביבן",
   "/work/apartment-finder/alert.png": "התראות על שתי דירות: מחיר, רעש, התאמה ומה טוב בהן",
   "/work/apartment-finder/summary.png": "הסיכום של הערב: חמש דירות, שורה לכל אחת",
-  "/work/apartment-finder/card.png": "דירה על המפה, מסומנת כשקטה",
+  "/work/apartment-finder/card-map.png": "מפת הרעש: האזורים שסביב כבישים, אתרי בנייה ובית ספר, וציון על כל דירה",
   "/work/bookkeeping-agent/card.png": "סקירה חודשית של הכנסות, הוצאות ומע״מ",
 };
 
@@ -125,18 +125,6 @@ export const HE_ALT: Record<string, string> = {
 export function altFor(locale: Locale, src: string, en: string): string {
   return locale === "he" ? (HE_ALT[src] ?? en) : en;
 }
-
-/** Small tools with no page of their own: plain rows in the "more" group. */
-export const MORE_ROWS: Record<Locale, { name: string; desc: string }[]> = {
-  en: [
-    { name: "Meeting pipeline", desc: "Turns a meeting into a Hebrew brief that waits for my review." },
-    { name: "mind", desc: "Memory for Claude Code: logs each session and brings the relevant notes into the next." },
-  ],
-  he: [
-    { name: "צינור פגישות", desc: "הופך פגישה לסיכום בעברית שמחכה לבדיקה שלי." },
-    { name: "mind", desc: "זיכרון ל-Claude Code: שומר כל שיחה, ומביא את מה שרלוונטי לשיחה הבאה." },
-  ],
-};
 
 export type Dict = {
   toggleLabel: string; // label on the toggle = the OTHER language
@@ -226,7 +214,7 @@ export const DICT: Record<Locale, Dict> = {
       ctaMid: " or message me on ",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
-      groups: { client: "Client products", own: "Agents I built for myself", more: "More" },
+      groups: { client: "Client products", own: "Agents I built for myself" },
     },
     aria: {
       switchLang: "Switch to Hebrew (עברית)",
@@ -313,7 +301,7 @@ export const DICT: Record<Locale, Dict> = {
       ctaMid: " או ב‑",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
-      groups: { client: "מוצרים ללקוחות", own: "סוכנים שבניתי לעצמי", more: "עוד" },
+      groups: { client: "מוצרים ללקוחות", own: "סוכנים שבניתי לעצמי" },
     },
     aria: {
       switchLang: "מעבר לאנגלית (EN)",
@@ -442,6 +430,7 @@ export const HE_CASE: Record<
       "שום דבר משיחה לא נכתב בלי אישור שלי. רק מצב הפרויקטים מתעדכן לבד, מתוך הקוד.",
       "יותר מ-400 פתקים מקושרים ב-Obsidian. המפה שלמטה היא המבנה האמיתי שלהם, בלי השמות.",
       "Claude Code, Codex ודני קוראים מאותם פתקים, אז לא צריך להסביר הכול מחדש.",
+      "את אותו רעיון בניתי גם כתוסף ל-Claude Code, בשם mind.",
     ],
     impact: ["בשימוש כל יום. כלי אישי, לא שירות פתוח לקהל."],
   },

@@ -2,20 +2,15 @@
 
 import Link from "next/link";
 import { publishedProjects, type Project } from "@/lib/projects";
-import { DICT, MORE_ROWS } from "@/lib/i18n/content";
+import { DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
-import { projectCopy } from "@/lib/i18n/project-copy";
 import { site } from "@/lib/site";
-import { Arrow } from "@/components/Arrow";
 import { ProjectCard } from "@/components/home/ProjectCard";
 import { Contact } from "@/components/home/Contact";
 
 const inGroup = (g: Project["group"]) => publishedProjects.filter((p) => p.group === g);
 const CARD_GROUPS = (["client", "own"] as const).filter((g) => inGroup(g).length > 0);
-const ROW = "flex flex-col gap-0.5 border-b border-border py-3 last:border-b-0 sm:flex-row sm:gap-4";
-const ROW_NAME = "text-sm sm:w-36 sm:shrink-0";
-const ROW_DESC = "text-sm leading-relaxed text-muted";
 
 export function HomeContent() {
   const { locale } = useLocale();
@@ -51,32 +46,6 @@ export function HomeContent() {
           </div>
         </section>
       ))}
-
-      {/* More: small tools as plain rows, then projects with a page as links. */}
-      <section id="more" className="mt-10 scroll-mt-20">
-        <h2 className="text-base font-normal text-muted">{t.groups.more}</h2>
-        <ul className="mt-1">
-          {MORE_ROWS[locale].map((r) => (
-            <li key={r.name} className={ROW}>
-              <span className={ROW_NAME}><bdi>{r.name}</bdi></span>
-              <span className={ROW_DESC}>{r.desc}</span>
-            </li>
-          ))}
-          {inGroup("more").map((p) => {
-            const { title, kicker } = projectCopy(p, locale);
-            return (
-              <li key={p.slug} className="border-b border-border last:border-b-0">
-                <Link href={localePath(locale, `/work/${p.slug}`)} className={`group ${ROW}`}>
-                  <span className={`${ROW_NAME} transition-colors group-hover:text-accent group-active:text-accent`}>
-                    <bdi>{title}</bdi> <Arrow>→</Arrow>
-                  </span>
-                  <span className={ROW_DESC}>{kicker}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
 
       <Contact />
     </div>

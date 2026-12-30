@@ -24,6 +24,12 @@ it("has no text under 14px, and none sized in pixels", () => {
   expect(html).not.toMatch(/text-xs|text-\[1\dpx\]/);
 });
 
+// Two bare rows, one of them a near twin of the brain, said nothing to a visitor.
+it("goes from the project cards straight to the invitation", () => {
+  const html = renderToStaticMarkup(<LocaleProvider locale="he"><HomeContent /></LocaleProvider>);
+  expect([...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1])).toEqual(["work", "own", "contact"]);
+});
+
 it("ends with an invitation to talk, in both languages", () => {
   for (const [locale, title, lead] of [["he", "רוצים לדבר על פרויקט?", "כתבו לי "], ["en", "Want to talk about a project?", "Email me"]] as const) {
     const html = renderToStaticMarkup(<LocaleProvider locale={locale}><HomeContent /></LocaleProvider>);

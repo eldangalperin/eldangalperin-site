@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { altFor, DICT, HE_ALT, HE_CASE, HE_PROJECT, MORE_ROWS } from "@/lib/i18n/content";
+import { altFor, DICT, HE_ALT, HE_CASE, HE_PROJECT } from "@/lib/i18n/content";
 import { getProject, projects, publishedProjects, type Project } from "./projects";
 
 describe("published copy", () => {
-  const all = JSON.stringify([projects, HE_PROJECT, HE_CASE, DICT, MORE_ROWS]);
+  const all = JSON.stringify([projects, HE_PROJECT, HE_CASE, DICT]);
 
   // Claims that are no longer true or could not be verified (2026-12).
   it.each([
@@ -56,13 +56,7 @@ describe("home page groups", () => {
 
   it("sorts every project into a group", () => {
     expect(slugs("client")).toEqual(["stayyoung", "stayyoung-platform"]);
-    expect(slugs("own")).toEqual(["dani", "brain", "bookkeeping-agent", "shopping-agent", "apartment-finder"]);
-    expect(slugs("more")).toEqual([]);
-  });
-
-  it("lists the small tools in both languages, in the same order", () => {
-    expect(MORE_ROWS.he.map((r) => r.name)).toEqual(["צינור פגישות", "mind"]);
-    expect(MORE_ROWS.en.map((r) => r.name)).toEqual(["Meeting pipeline", "mind"]);
+    expect(slugs("own")).toEqual(["apartment-finder", "dani", "brain", "bookkeeping-agent", "shopping-agent"]);
   });
 
   it("says what Eldan's part was in the client work", () => {

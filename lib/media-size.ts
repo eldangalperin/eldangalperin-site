@@ -2,7 +2,7 @@
  *  its place while it loads. A test compares this list with the files. */
 export const MEDIA_SIZE: Record<string, readonly [width: number, height: number]> = {
   "/work/apartment-finder/alert.png": [1170, 1992],
-  "/work/apartment-finder/card.png": [1040, 728],
+  "/work/apartment-finder/card-map.png": [1545, 1035],
   "/work/apartment-finder/map-phone.png": [1170, 2160],
   "/work/apartment-finder/map.png": [1600, 1000],
   "/work/apartment-finder/summary.png": [1170, 1992],

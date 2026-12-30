@@ -35,8 +35,8 @@ export type Project = {
   role: string;
   /** Show `role` on the case study. Off where the wording isn't settled yet. */
   showRole?: true;
-  /** Where the home page lists it: "client" and "own" as cards, "more" as a row. */
-  group: "client" | "own" | "more";
+  /** Which group of cards on the home page it is in. */
+  group: "client" | "own";
   /** All the screenshots show invented data; the card and the case study say so. */
   demoData?: true;
   /** Lines of a terminal motif, the hero of a project with no screenshots. */
@@ -209,6 +209,37 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "apartment-finder",
+    title: "Apartment Finder",
+    kicker: "Rentals, with the noise around them",
+    tagline:
+      "Shows every rental on a map with the noise and construction around it, and sends a message when a good match comes up.",
+    year: "2026",
+    role: "Solo build",
+    showRole: true,
+    group: "own",
+    demoData: true,
+    stack: ["Python", "Claude", "Leaflet", "OpenStreetMap", "Telegram"],
+    published: true,
+    problem:
+      "A listing won’t tell you there’s a building site across the street or a main road under the window. And good apartments go fast.",
+    build: [
+      "A map of roads, schools, building sites and permits, with a noise score for every apartment. The score is an estimate based on distance, not a measurement.",
+      "A check of the asking price against similar apartments in the area.",
+      "An instant message for a strong match, and one evening summary for the rest.",
+      "It learns what I like from my ratings, and from what I write back to the bot.",
+    ],
+    impact: ["Built for my own apartment search in autumn 2026. A personal tool, not a public service."],
+    // Captured 2026-12-29: the tool's own map page and message template, with an
+    // invented neighbourhood and invented apartments.
+    screenshots: [
+      { src: "/work/apartment-finder/map.png", phoneSrc: "/work/apartment-finder/map-phone.png", alt: "The map: apartments by price, with noisy areas marked around them", frame: "browser", ready: true },
+      { src: "/work/apartment-finder/alert.png", alt: "Alerts for two apartments: price, noise, match and what’s good about them", frame: "phone", ready: true },
+      { src: "/work/apartment-finder/summary.png", alt: "The evening summary: five apartments on one line each", frame: "phone", ready: true },
+    ],
+    cardImage: { src: "/work/apartment-finder/card-map.png", alt: "The noise map: areas around roads, building sites and a school, with a score on every apartment" },
+  },
+  {
     slug: "dani",
     title: "Dani",
     kicker: "AI chief of staff",
@@ -260,6 +291,7 @@ export const projects: Project[] = [
       "Nothing from a call is written without my approval. Only the status of my projects updates by itself, from the code.",
       "Over 400 linked notes in Obsidian. The map below is their real structure, with the names removed.",
       "Claude Code, Codex and Dani read the same notes, so I don’t have to explain everything again.",
+      "I also built the same idea as a plugin for Claude Code, called mind.",
     ],
     impact: ["In use every day. A personal tool, not a public service."],
     // Captured 2026-12-30. The map: Obsidian's graph of a copy that holds only
@@ -343,37 +375,6 @@ export const projects: Project[] = [
       { src: "/work/shopping-agent/label.png", alt: "A photo of a jeans label, and the agent saving the size and cut" },
       { src: "/work/shopping-agent/price.png", alt: "A price-drop alert, then a question about how the item fits" },
     ],
-  },
-  {
-    slug: "apartment-finder",
-    title: "Apartment Finder",
-    kicker: "Rentals, with the noise around them",
-    tagline:
-      "Shows every rental on a map with the noise and construction around it, and sends a message when a good match comes up.",
-    year: "2026",
-    role: "Solo build",
-    showRole: true,
-    group: "own",
-    demoData: true,
-    stack: ["Python", "Claude", "Leaflet", "OpenStreetMap", "Telegram"],
-    published: true,
-    problem:
-      "A listing won’t tell you there’s a building site across the street or a main road under the window. And good apartments go fast.",
-    build: [
-      "A map of roads, schools, building sites and permits, with a noise score for every apartment. The score is an estimate based on distance, not a measurement.",
-      "A check of the asking price against similar apartments in the area.",
-      "An instant message for a strong match, and one evening summary for the rest.",
-      "It learns what I like from my ratings, and from what I write back to the bot.",
-    ],
-    impact: ["Built for my own apartment search in autumn 2026. A personal tool, not a public service."],
-    // Captured 2026-12-29: the tool's own map page and message template, with an
-    // invented neighbourhood and invented apartments.
-    screenshots: [
-      { src: "/work/apartment-finder/map.png", phoneSrc: "/work/apartment-finder/map-phone.png", alt: "The map: apartments by price, with noisy areas marked around them", frame: "browser", ready: true },
-      { src: "/work/apartment-finder/alert.png", alt: "Alerts for two apartments: price, noise, match and what’s good about them", frame: "phone", ready: true },
-      { src: "/work/apartment-finder/summary.png", alt: "The evening summary: five apartments on one line each", frame: "phone", ready: true },
-    ],
-    cardImage: { src: "/work/apartment-finder/card.png", alt: "An apartment on the map, marked as quiet" },
   },
 ];
 

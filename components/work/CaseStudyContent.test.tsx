@@ -66,6 +66,10 @@ it("opens the brain with its drawing, and shows every screenshot below it", () =
   for (const name of ["graph", "proposal", "note"]) expect(at(`/work/brain/${name}.png`)).toBeGreaterThan(at("<h2"));
 });
 
+it("says how the brain and mind differ", () => {
+  expect(page("brain")).toContain("את אותו רעיון בניתי גם כתוסף ל-Claude Code, בשם mind.");
+});
+
 it("marks the invented notes, but not the map, which is real", () => {
   const html = page("brain");
   expect(html.match(/נתוני הדגמה/g)).toHaveLength(2);
