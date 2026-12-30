@@ -26,6 +26,8 @@ export type ProjectCopy = {
   title?: string;
   kicker: string;
   tagline: string;
+  /** Needed wherever the English project has one. */
+  cardLine?: string;
   role: string;
 };
 
@@ -36,12 +38,14 @@ export const HE_PROJECT: Record<string, ProjectCopy> = {
     role: "הובלת פיתוח",
     tagline:
       "אפליקציית רווחה חיה עם מאמן AI. הובלתי את הפיתוח, מחוויית המשתמש ועד המערכת שמאחוריה.",
+    cardLine: "אפליקציית רווחה עם מאמן AI, ב‑App Store וב‑Google Play.",
   },
   "stayyoung-platform": {
     kicker: "מרכז עסקי וצמיחה",
     role: "הובלת פיתוח",
     tagline:
       "הפלטפורמה הפנימית שמריצה את העסק — משפכי מכירה, מנויים וחיובים, סוכני AI, פיננסים והזמנות, באפליקציית Next.js אחת.",
+    cardLine: "המערכת שמפעילה את העסק: מכירות, מנויים, חיובים וסוכני AI במקום אחד.",
   },
   dani: {
     title: "דני",
@@ -139,10 +143,9 @@ export type Dict = {
     greeting: string;
     intro2pre: string; intro2sy: string; intro2mid: string;
     intro2platform: string; intro2post: string;
-    ctaLead: string; ctaEmail: string; ctaMid: string;
+    ctaAsk: string; ctaLead: string; ctaEmail: string; ctaMid: string;
     ctaLinkedin: string; ctaPost: string;
     groups: Record<Project["group"], string>;
-    elsewhereLabel: string; elsewhereSub: string; emailLabel: string;
   };
   /** Labels only a screen reader says. */
   aria: {
@@ -201,15 +204,13 @@ export const DICT: Record<Locale, Dict> = {
       intro2mid: ", a wellness app with an AI coach, and ",
       intro2platform: "the platform",
       intro2post: " that runs the business behind it. For myself, I build agents that save me time, from bookkeeping to apartment hunting.",
-      ctaLead: "Want to talk about a project? ",
+      ctaAsk: "Want to talk about a project?",
+      ctaLead: "",
       ctaEmail: "Email me",
       ctaMid: " or message me on ",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
       groups: { client: "Client products", own: "Agents I built for myself", more: "More" },
-      elsewhereLabel: "Elsewhere",
-      elsewhereSub: "Where to find me online",
-      emailLabel: "Email",
     },
     aria: {
       switchLang: "Switch to Hebrew (עברית)",
@@ -276,15 +277,13 @@ export const DICT: Record<Locale, Dict> = {
       intro2mid: ", אפליקציית רווחה עם מאמן AI, ו",
       intro2platform: "הפלטפורמה",
       intro2post: " שמפעילה את העסק שמאחוריה. לעצמי אני בונה סוכנים שחוסכים לי זמן, מהנהלת חשבונות ועד חיפוש דירה.",
-      ctaLead: "רוצים לדבר על פרויקט? כתבו לי ",
+      ctaAsk: "רוצים לדבר על פרויקט?",
+      ctaLead: "כתבו לי ",
       ctaEmail: "במייל",
-      ctaMid: " או ב-",
+      ctaMid: " או ב‑",
       ctaLinkedin: "LinkedIn",
       ctaPost: ".",
       groups: { client: "מוצרים ללקוחות", own: "סוכנים שבניתי לעצמי", more: "עוד" },
-      elsewhereLabel: "איפה למצוא אותי",
-      elsewhereSub: "קישורים ורשתות",
-      emailLabel: "אימייל",
     },
     aria: {
       switchLang: "מעבר לאנגלית (EN)",

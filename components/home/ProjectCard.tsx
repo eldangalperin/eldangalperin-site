@@ -6,7 +6,7 @@ import type { Project } from "@/lib/projects";
 import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
-import { projectCopy } from "@/lib/i18n/project-copy";
+import { cardLine, projectCopy } from "@/lib/i18n/project-copy";
 import { sizeAttrs } from "@/lib/media-size";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { PhoneCarousel } from "@/components/home/PhoneCarousel";
@@ -18,7 +18,7 @@ import { PhoneCarousel } from "@/components/home/PhoneCarousel";
  *  its poster and never autoplays. */
 export function ProjectCard({ project }: { project: Project }) {
   const { locale } = useLocale();
-  const { title, kicker } = projectCopy(project, locale);
+  const { title } = projectCopy(project, locale);
   const preview = project.cardImage ? undefined : project.preview;
   const shot = project.cardImage ?? project.screenshots.find((s) => s.ready);
   const cardShots = project.cardShots?.map((s) => ({ ...s, alt: altFor(locale, s.src, s.alt) }));
@@ -48,7 +48,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <p className="mt-2 px-0.5 text-base font-medium text-foreground transition-colors group-hover:text-accent group-active:text-accent">
         <bdi>{title}</bdi>
       </p>
-      <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>
+      <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{cardLine(project, locale)}</p>
       {(project.demoData || project.cardImage?.demoData) && <p className="mt-0.5 px-0.5 text-sm text-muted">{DICT[locale].caseStudy.demoData}</p>}
     </Link>
   );

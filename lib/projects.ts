@@ -29,6 +29,8 @@ export type Project = {
   /** Short label shown on the card, e.g. "AI wellness platform". */
   kicker: string;
   tagline: string;
+  /** The home card's line, where the tagline is too long or too technical for it. */
+  cardLine?: string;
   year: string;
   role: string;
   /** Show `role` on the case study. Off where the wording isn't settled yet. */
@@ -75,6 +77,7 @@ export const projects: Project[] = [
     kicker: "AI wellness app",
     tagline:
       "A live wellness app with an AI coach. I led development, from the member experience to the system behind it.",
+    cardLine: "A wellness app with an AI coach, on the App Store and Google Play.",
     year: "2025–26",
     role: "Lead developer",
     showRole: true,
@@ -148,6 +151,7 @@ export const projects: Project[] = [
     kicker: "business & growth hub",
     tagline:
       "The internal platform that runs the business — sales funnels, subscription billing, AI agents, finance, and bookings, in one Next.js app.",
+    cardLine: "The system that runs the business: sales, subscriptions, billing and AI agents in one place.",
     year: "2026",
     role: "Lead developer",
     showRole: true,

@@ -9,7 +9,7 @@ import { projectCopy } from "@/lib/i18n/project-copy";
 import { site } from "@/lib/site";
 import { Arrow } from "@/components/Arrow";
 import { ProjectCard } from "@/components/home/ProjectCard";
-import { EmailReveal } from "@/components/home/EmailReveal";
+import { Contact } from "@/components/home/Contact";
 
 const inGroup = (g: Project["group"]) => publishedProjects.filter((p) => p.group === g);
 const CARD_GROUPS = (["client", "own"] as const).filter((g) => inGroup(g).length > 0);
@@ -34,7 +34,7 @@ export function HomeContent() {
           {t.intro2post}
         </p>
         <p>
-          {t.ctaLead}
+          {t.ctaAsk} {t.ctaLead}
           <a href="#contact" className="inline-link">{t.ctaEmail}</a>
           {t.ctaMid}
           <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-link">{t.ctaLinkedin}</a>
@@ -78,16 +78,7 @@ export function HomeContent() {
         </ul>
       </section>
 
-      {/* Elsewhere — contact + links. */}
-      <section id="contact" className="mt-16 scroll-mt-20">
-        <h2 className="text-base font-normal text-muted">{t.elsewhereLabel}</h2>
-        <p className="mt-1 text-base text-foreground">{t.elsewhereSub}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <EmailReveal />
-          <span aria-hidden className="text-dim">·</span>
-          <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent active:text-accent">LinkedIn</a>
-        </div>
-      </section>
+      <Contact />
     </div>
   );
 }

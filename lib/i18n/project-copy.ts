@@ -8,3 +8,9 @@ export function projectCopy(p: Project, locale: Locale) {
   const { title, kicker, tagline, role, problem, build, impact } = { ...p, ...he };
   return { title, kicker, tagline, role, problem, build, impact };
 }
+
+/** What the home card says under the name. */
+export function cardLine(p: Project, locale: Locale) {
+  const own = locale === "he" ? HE_PROJECT[p.slug]?.cardLine : p.cardLine;
+  return own ?? projectCopy(p, locale).tagline;
+}
