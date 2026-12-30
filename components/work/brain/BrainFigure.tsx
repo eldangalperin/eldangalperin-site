@@ -82,6 +82,7 @@ export function BrainFigure({ moving }: { moving: string }) {
   const [markup] = useState({ __html: moving });
   const [picked, setPicked] = useState<Source | null>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const text = useRef<HTMLParagraphElement>(null);
   const running = useRef<Animation[]>([]);
 
   function pick(id: Source) {
@@ -89,6 +90,8 @@ export function BrainFigure({ moving }: { moving: string }) {
     running.current.forEach((a) => a.cancel());
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     running.current = still || !svg.current ? [] : play(svg.current, id);
+    // On a phone the answer can sit under the browser's bar.
+    text.current?.scrollIntoView({ block: "nearest" });
   }
 
   return (
@@ -119,7 +122,7 @@ export function BrainFigure({ moving }: { moving: string }) {
           ))}
         </div>
         {/* Room for the longest text, so the page below stays put. */}
-        <p aria-live="polite" className="mt-3 min-h-[4.875rem] max-[359px]:min-h-[6.5rem] sm:min-h-[3.25rem] text-center text-base leading-relaxed text-text-mid text-balance">
+        <p ref={text} aria-live="polite" className="mt-3 scroll-mb-4 min-h-[4.875rem] max-[359px]:min-h-[6.5rem] sm:min-h-[3.25rem] text-center text-base leading-relaxed text-text-mid text-balance">
           {picked ? t.sources[picked].text : t.hint}
         </p>
       </figcaption>

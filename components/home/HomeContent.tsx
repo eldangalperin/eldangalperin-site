@@ -67,7 +67,7 @@ export function HomeContent() {
             return (
               <li key={p.slug} className="border-b border-border last:border-b-0">
                 <Link href={localePath(locale, `/work/${p.slug}`)} className={`group ${ROW}`}>
-                  <span className={`${ROW_NAME} transition-colors group-hover:text-accent`}>
+                  <span className={`${ROW_NAME} transition-colors group-hover:text-accent group-active:text-accent`}>
                     <bdi>{title}</bdi> <Arrow>→</Arrow>
                   </span>
                   <span className={ROW_DESC}>{kicker}</span>
@@ -85,7 +85,7 @@ export function HomeContent() {
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <EmailReveal />
           <span aria-hidden className="text-dim">·</span>
-          <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent">LinkedIn</a>
+          <a dir="ltr" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent active:text-accent">LinkedIn</a>
         </div>
       </section>
     </div>

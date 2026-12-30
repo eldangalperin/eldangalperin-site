@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { altFor, DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { localePath } from "@/lib/i18n/paths";
 import { projectCopy } from "@/lib/i18n/project-copy";
+import { sizeAttrs } from "@/lib/media-size";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { PhoneCarousel } from "@/components/home/PhoneCarousel";
 
@@ -26,24 +28,24 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Link href={localePath(locale, `/work/${project.slug}`)} className="group block">
-      <div className="flex h-48 items-end justify-center overflow-hidden rounded-xl border border-card-border bg-card transition-colors duration-200 group-hover:border-accent/50">
+      <div className="flex h-48 items-end justify-center overflow-hidden rounded-xl border border-card-border bg-card transition-colors duration-200 group-hover:border-accent/50 group-active:border-accent/50">
         {cardShots?.length ? (
           <PhoneCarousel shots={cardShots} className="h-[90%] self-center" />
         ) : preview ? (
           <PreviewVideo preview={preview} className={mediaClass} />
         ) : shot ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={shot.src}
+            {...sizeAttrs(shot.src)}
+            sizes="(min-width: 40rem) 255px, 92vw"
             alt={altFor(locale, shot.src, shot.alt)}
-            loading="lazy"
             className={`${mediaClass} motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]`}
           />
         ) : (
           <span dir="ltr" className="pb-6 font-mono text-sm text-faint">{title}</span>
         )}
       </div>
-      <p className="mt-2 px-0.5 text-base font-medium text-foreground transition-colors group-hover:text-accent">
+      <p className="mt-2 px-0.5 text-base font-medium text-foreground transition-colors group-hover:text-accent group-active:text-accent">
         <bdi>{title}</bdi>
       </p>
       <p className="mt-0.5 px-0.5 text-sm text-text-mid text-balance">{kicker}</p>

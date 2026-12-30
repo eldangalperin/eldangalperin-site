@@ -59,7 +59,7 @@ export function CaseStudyContent({
   return (
     <article className="mx-auto w-full max-w-[600px] px-4 pb-24">
       <div className="flex items-center justify-between pt-8">
-        <Link href={localePath(locale, "/#work")} className="hit text-sm text-text-mid hover:text-accent">
+        <Link href={localePath(locale, "/#work")} className="hit text-sm text-text-mid hover:text-accent active:text-accent">
           <Arrow>←</Arrow> {t.back}
         </Link>
       </div>
@@ -67,7 +67,7 @@ export function CaseStudyContent({
       <p className="mt-8 text-sm text-muted">
         {kicker} · <span dir="ltr">{project.year}</span>
       </p>
-      <h1 className="mt-1 text-2xl font-medium text-foreground"><bdi>{title}</bdi></h1>
+      <h1 className="wrap-anywhere mt-1 text-2xl font-medium text-foreground"><bdi>{title}</bdi></h1>
       {project.showRole && <p className="mt-0.5 text-sm text-muted">{role}</p>}
       <p className="mt-2 text-base text-text-mid text-balance">{tagline}</p>
 
@@ -141,7 +141,7 @@ export function CaseStudyContent({
       <div className="mt-16 flex justify-end border-t border-border pt-4">
         <Link href={localePath(locale, `/work/${nextProject.slug}`)} className="hit group text-end">
           <span className="block text-sm text-muted">{t.nextProject}</span>
-          <span className="text-base text-foreground group-hover:text-accent">
+          <span className="text-base text-foreground group-hover:text-accent group-active:text-accent">
             <bdi>{nextProject.title}</bdi> <Arrow>→</Arrow>
           </span>
         </Link>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <DocumentShell locale="en">
-      <main className="mx-auto flex min-h-screen max-w-[600px] flex-col items-center justify-center gap-12 px-4 text-center">
+      <main className="mx-auto flex min-h-svh max-w-[600px] flex-col items-center justify-center gap-12 px-4 text-center">
         <p className="text-sm text-muted">404</p>
         <Message locale="he" />
         <Message locale="en" />

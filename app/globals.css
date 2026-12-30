@@ -124,6 +124,7 @@ body {
 @media (hover: hover) {
   .inline-link:hover { text-decoration-color: var(--accent); }
 }
+.inline-link:active { text-decoration-color: currentColor; }
 
 /* Dashed media frame (case-study hero + spec cards). */
 .frame {

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { DICT } from "@/lib/i18n/content";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { THEME_COLOR } from "@/lib/theme";
 
 /** Light/dark toggle. Starts at "light" to match the server render (theme is
  *  not known at SSR time — there is no theme cookie), then syncs to the real
@@ -27,6 +28,7 @@ export function ThemeToggle() {
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[next]);
     try { localStorage.setItem("theme", next); } catch {}
     setTheme(next);
   }
@@ -38,7 +40,8 @@ export function ThemeToggle() {
       aria-label={theme === "dark" ? t.toLight : t.toDark}
       className="hit inline-flex size-7 items-center justify-center rounded-md text-muted transition-colors hover:text-foreground active:scale-95"
     >
-      {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      <Moon className="size-4 dark:hidden" />
+      <Sun className="hidden size-4 dark:block" />
     </button>
   );
 }

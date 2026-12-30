@@ -5,6 +5,8 @@ import { publishedProjects } from "./projects";
 
 const used = publishedProjects.flatMap((p) => [
   p.preview?.poster,
+  p.cardImage?.src,
+  ...(p.cardShots ?? []).map((s) => s.src),
   ...p.screenshots.filter((s) => s.ready).flatMap((s) => [s.src, s.phoneSrc]),
 ]);
 

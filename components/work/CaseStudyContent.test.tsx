@@ -62,3 +62,15 @@ it("marks the invented notes, but not the map, which is real", () => {
   expect(html.match(/נתוני הדגמה/g)).toHaveLength(2);
   expect(html).not.toMatch(/graph\.png"[^>]*><\/picture><p/);
 });
+
+// The browser's own tap flash is off, so each link has to show the tap itself.
+it("answers a tap on every link of the page", () => {
+  const html = page("stayyoung");
+  const links = [...html.matchAll(/<a [^>]*class="([^"]*)"[^>]*>(.*?)<\/a>/g)];
+  expect(links.length).toBeGreaterThan(2);
+  for (const [, cls, inner] of links) expect(cls + inner).toMatch(/(^|[\s"])(group-)?active:|inline-link/);
+});
+
+it("breaks a long title instead of pushing the page sideways", () => {
+  expect(page("bookkeeping-agent")).toMatch(/<h1 class="[^"]*wrap-anywhere/);
+});

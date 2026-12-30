@@ -13,7 +13,7 @@ export function EmailReveal() {
   const { locale } = useLocale();
   const [revealed, setRevealed] = useState(false);
   const linkClassName =
-    "hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent";
+    "hit text-text-mid underline decoration-dotted decoration-faint underline-offset-[3px] hover:text-accent hover:decoration-accent active:text-accent";
 
   if (revealed) {
     return (

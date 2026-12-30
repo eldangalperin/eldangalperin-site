@@ -12,7 +12,7 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
  */
 
 const WRAP =
-  "inline-flex transition-opacity hover:opacity-80 focus-visible:opacity-80";
+  "inline-flex transition-opacity hover:opacity-80 active:opacity-80 focus-visible:opacity-80";
 
 export function AppStoreBadge({ href, label }: { href: string; label: string }) {
   return (
